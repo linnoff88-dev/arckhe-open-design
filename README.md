@@ -732,6 +732,6 @@ Apache-2.0. O `skills/guizang-ppt/` empacotado retÃ©m sua [LICENSE](skills/gui
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS · Marca **Arckhé**
+Projeto adaptado da ARCKHÉ · Marca **ARCKHÉ**
 
 Feito pelo **[ARCKHÉ.AI](https://linnoff88-dev.github.io/arckhe-ai)**.

@@ -657,6 +657,6 @@ Apache-2.0. The bundled `skills/guizang-ppt/` retains its original [LICENSE](ski
 
 ---
 
-Project adapted from the INEMA TDS community · **Arckhé** brand
+Project adapted from the ARCKHÉ TDS community · **ARCKHÉ** brand
 
 Made by **[ARCKHÉ.AI](https://linnoff88-dev.github.io/arckhe-ai)**.
