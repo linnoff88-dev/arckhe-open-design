@@ -18,7 +18,7 @@
 | 機能追加、バグ修正、[`open-codesign`][ocod] から UX パターンを移植 | コード | `apps/web/src/`、`apps/daemon/` | 通常の PR |
 | ドキュメント改善、他言語への翻訳、タイポ修正 | ドキュメント | `README.md`、`README.zh-CN.md`、`docs/`、`QUICKSTART.md` | PR 1 つ |
 
-アイデアがどのカテゴリに該当するか分からない場合は、[まず discussion / issue を作成](https://github.com/nexu-io/open-design/issues/new)してください。適切な場所をご案内します。
+アイデアがどのカテゴリに該当するか分からない場合は、[まず discussion / issue を作成](https://github.com/nexu-io/arckhe-open-design/issues/new)してください。適切な場所をご案内します。
 
 ---
 
@@ -238,7 +238,7 @@ CLA は求めません。Apache-2.0 でカバーされます。あなたのコ�
 
 ## 質問する
 
-- アーキテクチャの質問、設計の質問、「これはバグか使い方の問題か」→ [GitHub Discussions](https://github.com/nexu-io/open-design/discussions)（推奨 — 次の人が検索できます）。
+- アーキテクチャの質問、設計の質問、「これはバグか使い方の問題か」→ [GitHub Discussions](https://github.com/nexu-io/arckhe-open-design/discussions)（推奨 — 次の人が検索できます）。
 - 「X をする Skill はどう書けばいい？」→ Discussion を作成してください。回答し、不足しているパターンであれば [`docs/skills-protocol.md`](docs/skills-protocol.md) に反映します。
 
 ---

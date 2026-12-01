@@ -8,25 +8,25 @@ importers:
 
   .:
     devDependencies:
-      '@open-design/tools-dev':
+      '@arckhe-open-design/tools-dev':
         specifier: workspace:0.1.0
         version: link:tools/dev
-      '@open-design/tools-pack':
+      '@arckhe-open-design/tools-pack':
         specifier: workspace:0.1.0
         version: link:tools/pack
 
   apps/daemon:
     dependencies:
-      '@open-design/contracts':
+      '@arckhe-open-design/contracts':
         specifier: workspace:0.1.0
         version: link:../../packages/contracts
-      '@open-design/platform':
+      '@arckhe-open-design/platform':
         specifier: workspace:0.1.0
         version: link:../../packages/platform
-      '@open-design/sidecar':
+      '@arckhe-open-design/sidecar':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar
-      '@open-design/sidecar-proto':
+      '@arckhe-open-design/sidecar-proto':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar-proto
       better-sqlite3:
@@ -63,13 +63,13 @@ importers:
 
   apps/desktop:
     dependencies:
-      '@open-design/platform':
+      '@arckhe-open-design/platform':
         specifier: workspace:0.1.0
         version: link:../../packages/platform
-      '@open-design/sidecar':
+      '@arckhe-open-design/sidecar':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar
-      '@open-design/sidecar-proto':
+      '@arckhe-open-design/sidecar-proto':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar-proto
     devDependencies:
@@ -85,22 +85,22 @@ importers:
 
   apps/packaged:
     dependencies:
-      '@open-design/daemon':
+      '@arckhe-open-design/daemon':
         specifier: workspace:0.1.0
         version: link:../daemon
-      '@open-design/desktop':
+      '@arckhe-open-design/desktop':
         specifier: workspace:0.1.0
         version: link:../desktop
-      '@open-design/platform':
+      '@arckhe-open-design/platform':
         specifier: workspace:0.1.0
         version: link:../../packages/platform
-      '@open-design/sidecar':
+      '@arckhe-open-design/sidecar':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar
-      '@open-design/sidecar-proto':
+      '@arckhe-open-design/sidecar-proto':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar-proto
-      '@open-design/web':
+      '@arckhe-open-design/web':
         specifier: workspace:0.1.0
         version: link:../web
     devDependencies:
@@ -122,16 +122,16 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.32.1
         version: 0.32.1
-      '@open-design/contracts':
+      '@arckhe-open-design/contracts':
         specifier: workspace:0.1.0
         version: link:../../packages/contracts
-      '@open-design/platform':
+      '@arckhe-open-design/platform':
         specifier: workspace:0.1.0
         version: link:../../packages/platform
-      '@open-design/sidecar':
+      '@arckhe-open-design/sidecar':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar
-      '@open-design/sidecar-proto':
+      '@arckhe-open-design/sidecar-proto':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar-proto
       next:
@@ -243,13 +243,13 @@ importers:
 
   tools/dev:
     dependencies:
-      '@open-design/platform':
+      '@arckhe-open-design/platform':
         specifier: workspace:0.1.0
         version: link:../../packages/platform
-      '@open-design/sidecar':
+      '@arckhe-open-design/sidecar':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar
-      '@open-design/sidecar-proto':
+      '@arckhe-open-design/sidecar-proto':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar-proto
       cac:
@@ -274,13 +274,13 @@ importers:
       '@electron/notarize':
         specifier: 3.1.0
         version: 3.1.0
-      '@open-design/platform':
+      '@arckhe-open-design/platform':
         specifier: workspace:0.1.0
         version: link:../../packages/platform
-      '@open-design/sidecar':
+      '@arckhe-open-design/sidecar':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar
-      '@open-design/sidecar-proto':
+      '@arckhe-open-design/sidecar-proto':
         specifier: workspace:0.1.0
         version: link:../../packages/sidecar-proto
       cac:

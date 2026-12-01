@@ -68,7 +68,7 @@ pnpm tools-dev status          # verwaltete Runtimes prüfen
 pnpm tools-dev logs            # daemon/web/desktop logs anzeigen
 pnpm tools-dev check           # status + aktuelle logs + gängige Diagnosen
 pnpm tools-dev stop            # verwaltete Runtimes stoppen
-pnpm --filter @open-design/daemon build  # apps/daemon/dist/cli.js für `od` bauen
+pnpm --filter @arckhe-open-design/daemon build  # apps/daemon/dist/cli.js für `od` bauen
 pnpm build                     # Production Build + static export nach apps/web/out/
 pnpm typecheck                 # Workspace-Typecheck
 ```
@@ -89,7 +89,7 @@ Image-, Video-, Audio- und HyperFrames-Skills rufen die lokale `od` CLI über Um
 Wenn Mediengenerierung mit `OD_BIN: parameter not set`, fehlendem `apps/daemon/dist/cli.js` oder `failed to reach daemon at http://127.0.0.1:0` fehlschlägt, bauen Sie die daemon-CLI neu und starten Sie die verwaltete Runtime neu:
 
 ```bash
-pnpm --filter @open-design/daemon build
+pnpm --filter @arckhe-open-design/daemon build
 pnpm tools-dev restart --daemon-port 7457 --web-port 5175
 ls -la apps/daemon/dist/cli.js
 curl -s http://127.0.0.1:7457/api/health
@@ -154,7 +154,7 @@ Wechseln Sie Skill oder Designsystem in der oberen Leiste, nutzt die nächste An
 ## Dateistruktur
 
 ```
-open-design/
+arckhe-open-design/
 ├── apps/
 │   ├── daemon/                # Node/Express — spawns local agents + serves APIs
 │   │   └── src/

@@ -6,12 +6,12 @@ import {
   normalizeDaemonSidecarMessage,
   type DaemonStatusSnapshot,
   type SidecarStamp,
-} from "@open-design/sidecar-proto";
+} from "@arckhe-open-design/sidecar-proto";
 import {
   createJsonIpcServer,
   type JsonIpcServerHandle,
   type SidecarRuntimeContext,
-} from "@open-design/sidecar";
+} from "@arckhe-open-design/sidecar";
 
 import { startServer } from "../src/server.js";
 

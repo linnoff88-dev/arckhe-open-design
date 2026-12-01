@@ -15,8 +15,8 @@ import {
   type DesktopEvalResult,
   type DesktopScreenshotResult,
   type SidecarStamp,
-} from "@open-design/sidecar-proto";
-import { createSidecarLaunchEnv, requestJsonIpc, resolveAppIpcPath } from "@open-design/sidecar";
+} from "@arckhe-open-design/sidecar-proto";
+import { createSidecarLaunchEnv, requestJsonIpc, resolveAppIpcPath } from "@arckhe-open-design/sidecar";
 import {
   collectProcessTreePids,
   createCommandInvocation,
@@ -27,7 +27,7 @@ import {
   readLogTail,
   spawnBackgroundProcess,
   stopProcesses,
-} from "@open-design/platform";
+} from "@arckhe-open-design/platform";
 
 import type { ToolPackConfig } from "./config.js";
 import { winResources } from "./resources.js";
@@ -45,14 +45,14 @@ const NSIS_INSTALLER_LANGUAGE_BY_WEB_LOCALE = {
 } as const;
 
 const INTERNAL_PACKAGES = [
-  { directory: "packages/contracts", name: "@open-design/contracts" },
-  { directory: "packages/sidecar-proto", name: "@open-design/sidecar-proto" },
-  { directory: "packages/sidecar", name: "@open-design/sidecar" },
-  { directory: "packages/platform", name: "@open-design/platform" },
-  { directory: "apps/daemon", name: "@open-design/daemon" },
-  { directory: "apps/web", name: "@open-design/web" },
-  { directory: "apps/desktop", name: "@open-design/desktop" },
-  { directory: "apps/packaged", name: "@open-design/packaged" },
+  { directory: "packages/contracts", name: "@arckhe-open-design/contracts" },
+  { directory: "packages/sidecar-proto", name: "@arckhe-open-design/sidecar-proto" },
+  { directory: "packages/sidecar", name: "@arckhe-open-design/sidecar" },
+  { directory: "packages/platform", name: "@arckhe-open-design/platform" },
+  { directory: "apps/daemon", name: "@arckhe-open-design/daemon" },
+  { directory: "apps/web", name: "@arckhe-open-design/web" },
+  { directory: "apps/desktop", name: "@arckhe-open-design/desktop" },
+  { directory: "apps/packaged", name: "@arckhe-open-design/packaged" },
 ] as const;
 
 type PackedTarballInfo = {
@@ -604,19 +604,19 @@ async function buildWorkspaceArtifacts(config: ToolPackConfig): Promise<void> {
   const webNextEnvPath = join(config.workspaceRoot, "apps", "web", "next-env.d.ts");
   const previousWebNextEnv = await readFile(webNextEnvPath, "utf8").catch(() => null);
 
-  await runPnpm(config, ["--filter", "@open-design/sidecar-proto", "build"]);
-  await runPnpm(config, ["--filter", "@open-design/sidecar", "build"]);
-  await runPnpm(config, ["--filter", "@open-design/platform", "build"]);
-  await runPnpm(config, ["--filter", "@open-design/daemon", "build"]);
+  await runPnpm(config, ["--filter", "@arckhe-open-design/sidecar-proto", "build"]);
+  await runPnpm(config, ["--filter", "@arckhe-open-design/sidecar", "build"]);
+  await runPnpm(config, ["--filter", "@arckhe-open-design/platform", "build"]);
+  await runPnpm(config, ["--filter", "@arckhe-open-design/daemon", "build"]);
   try {
-    await runPnpm(config, ["--filter", "@open-design/web", "build"], { OD_WEB_OUTPUT_MODE: "server" });
-    await runPnpm(config, ["--filter", "@open-design/web", "build:sidecar"]);
+    await runPnpm(config, ["--filter", "@arckhe-open-design/web", "build"], { OD_WEB_OUTPUT_MODE: "server" });
+    await runPnpm(config, ["--filter", "@arckhe-open-design/web", "build:sidecar"]);
   } finally {
     if (previousWebNextEnv == null) await rm(webNextEnvPath, { force: true });
     else await writeFile(webNextEnvPath, previousWebNextEnv, "utf8");
   }
-  await runPnpm(config, ["--filter", "@open-design/desktop", "build"]);
-  await runPnpm(config, ["--filter", "@open-design/packaged", "build"]);
+  await runPnpm(config, ["--filter", "@arckhe-open-design/desktop", "build"]);
+  await runPnpm(config, ["--filter", "@arckhe-open-design/packaged", "build"]);
 }
 
 async function copyResourceTree(config: ToolPackConfig, paths: WinPaths): Promise<void> {
@@ -683,7 +683,7 @@ async function writeAssembledApp(config: ToolPackConfig, paths: WinPaths, packed
   );
   await writeFile(
     paths.assembledMainEntryPath,
-    'import("@open-design/packaged").catch((error) => {\n  console.error("packaged entry failed", error);\n  process.exit(1);\n});\n',
+    'import("@arckhe-open-design/packaged").catch((error) => {\n  console.error("packaged entry failed", error);\n  process.exit(1);\n});\n',
     "utf8",
   );
   await writeFile(

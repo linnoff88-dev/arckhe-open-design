@@ -60,7 +60,7 @@ export const SIDECAR_STAMP_FIELDS = ["app", "mode", "namespace", "ipc", "source"
 
 export const SIDECAR_DEFAULTS = Object.freeze({
   host: "127.0.0.1",
-  ipcBase: "/tmp/open-design/ipc",
+  ipcBase: "/tmp/arckhe-open-design/ipc",
   namespace: "default",
   projectTmpDirName: ".tmp",
   windowsPipePrefix: "open-design",

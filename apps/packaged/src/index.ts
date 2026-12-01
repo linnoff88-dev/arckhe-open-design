@@ -4,13 +4,13 @@ import {
   SIDECAR_MODES,
   SIDECAR_SOURCES,
   type SidecarStamp,
-} from "@open-design/sidecar-proto";
+} from "@arckhe-open-design/sidecar-proto";
 import {
   bootstrapSidecarRuntime,
   createSidecarLaunchEnv,
   resolveAppIpcPath,
-} from "@open-design/sidecar";
-import { readProcessStamp } from "@open-design/platform";
+} from "@arckhe-open-design/sidecar";
+import { readProcessStamp } from "@arckhe-open-design/platform";
 import { app } from "electron";
 
 import { readPackagedConfig } from "./config.js";
@@ -83,7 +83,7 @@ async function main(): Promise<void> {
   });
   registerOdProtocol(sidecars.web.url ?? "http://127.0.0.1:0");
 
-  const { runDesktopMain } = await import("@open-design/desktop/main");
+  const { runDesktopMain } = await import("@arckhe-open-design/desktop/main");
   await runDesktopMain(runtime, {
     async beforeShutdown() {
       try {

@@ -17,8 +17,8 @@ import {
   type DesktopScreenshotResult,
   type DesktopStatusSnapshot,
   type WebStatusSnapshot,
-} from "@open-design/sidecar-proto";
-import { createSidecarLaunchEnv, requestJsonIpc } from "@open-design/sidecar";
+} from "@arckhe-open-design/sidecar-proto";
+import { createSidecarLaunchEnv, requestJsonIpc } from "@arckhe-open-design/sidecar";
 import {
   collectProcessTreePids,
   createPackageManagerInvocation,
@@ -29,7 +29,7 @@ import {
   spawnBackgroundProcess,
   stopProcesses,
   type StopProcessesResult,
-} from "@open-design/platform";
+} from "@arckhe-open-design/platform";
 
 import {
   ALL_APPS,
@@ -456,8 +456,8 @@ async function spawnWebRuntime(config: ToolDevConfig, options: CliOptions): Prom
 }
 
 async function buildDesktop(config: ToolDevConfig, logHandle: FileHandle): Promise<void> {
-  await logHandle.write(`\n[tools-dev] building @open-design/desktop at ${new Date().toISOString()}\n`);
-  const invocation = createPackageManagerInvocation(["--filter", "@open-design/desktop", "build"], process.env);
+  await logHandle.write(`\n[tools-dev] building @arckhe-open-design/desktop at ${new Date().toISOString()}\n`);
+  const invocation = createPackageManagerInvocation(["--filter", "@arckhe-open-design/desktop", "build"], process.env);
   await runLoggedCommand({
     args: invocation.args,
     command: invocation.command,

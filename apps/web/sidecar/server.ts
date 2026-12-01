@@ -19,12 +19,12 @@ import {
   normalizeWebSidecarMessage,
   type SidecarStamp,
   type WebStatusSnapshot,
-} from "@open-design/sidecar-proto";
+} from "@arckhe-open-design/sidecar-proto";
 import {
   createJsonIpcServer,
   type JsonIpcServerHandle,
   type SidecarRuntimeContext,
-} from "@open-design/sidecar";
+} from "@arckhe-open-design/sidecar";
 
 const HOST = process.env.OD_HOST || "127.0.0.1";
 const DAEMON_PORT_ENV = SIDECAR_ENV.DAEMON_PORT;
@@ -50,7 +50,7 @@ function resolveWebRoot(): string {
   for (let depth = 0; depth < 8; depth += 1) {
     try {
       const packageJson = JSON.parse(readFileSync(join(current, "package.json"), "utf8")) as { name?: unknown };
-      if (packageJson.name === "@open-design/web") return current;
+      if (packageJson.name === "@arckhe-open-design/web") return current;
     } catch {
       // Keep walking until the package root is found. This must work from both
       // sidecar/*.ts under tsx and dist/sidecar/*.js in packaged installs.
@@ -61,7 +61,7 @@ function resolveWebRoot(): string {
     current = parent;
   }
 
-  throw new Error("failed to resolve @open-design/web package root");
+  throw new Error("failed to resolve @arckhe-open-design/web package root");
 }
 
 function parsePort(value: string | undefined): number {

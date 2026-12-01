@@ -33,7 +33,7 @@ READMEs covers any locale that has a translated README, dict or no dict.
 | `pt-BR` | Português (Brasil)   | `pt-BR.ts`             | —                   | active |
 | `ru`    | Русский              | `ru.ts`                | —                   | active |
 | `zh-CN` | 简体中文             | `zh-CN.ts`             | `README.zh-CN.md`   | active |
-| `zh-TW` | 繁體中文             | `zh-TW.ts`             | (in flight, [#194](https://github.com/nexu-io/open-design/pull/194)) | active (UI dict) |
+| `zh-TW` | 繁體中文             | `zh-TW.ts`             | (in flight, [#194](https://github.com/nexu-io/arckhe-open-design/pull/194)) | active (UI dict) |
 
 > A locale may ship a UI dict, a README, or both. The two surfaces are
 > independent — adding one without the other is a normal contribution.
@@ -133,7 +133,7 @@ will not gate-keep on style.
 
 When converting between Simplified and Traditional Chinese, prefer
 Taiwan-specific phrasing in zh-TW rather than character-only conversion.
-This list grew out of [PR #194](https://github.com/nexu-io/open-design/pull/194)
+This list grew out of [PR #194](https://github.com/nexu-io/arckhe-open-design/pull/194)
 and is meant as a starting point, not a rulebook.
 
 #### Core terms
@@ -225,4 +225,4 @@ discussions:
   smaller language communities — adjust if real data shows otherwise.
 
 If you have an opinion on any of the above, open an issue or comment on
-[#195](https://github.com/nexu-io/open-design/issues/195).
+[#195](https://github.com/nexu-io/arckhe-open-design/issues/195).

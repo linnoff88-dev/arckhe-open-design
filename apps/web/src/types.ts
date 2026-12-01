@@ -23,7 +23,7 @@ import type {
   SkillDetail,
   SkillSummary,
   UpdateDeployConfigRequest,
-} from '@open-design/contracts';
+} from '@arckhe-open-design/contracts';
 
 export type ExecMode = 'daemon' | 'api';
 

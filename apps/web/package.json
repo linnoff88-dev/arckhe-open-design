@@ -1,5 +1,5 @@
 {
-  "name": "@open-design/web",
+  "name": "@arckhe-open-design/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -28,10 +28,10 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
-    "@open-design/contracts": "workspace:0.1.0",
-    "@open-design/platform": "workspace:0.1.0",
-    "@open-design/sidecar": "workspace:0.1.0",
-    "@open-design/sidecar-proto": "workspace:0.1.0",
+    "@arckhe-open-design/contracts": "workspace:0.1.0",
+    "@arckhe-open-design/platform": "workspace:0.1.0",
+    "@arckhe-open-design/sidecar": "workspace:0.1.0",
+    "@arckhe-open-design/sidecar-proto": "workspace:0.1.0",
     "next": "^16.2.4",
     "openai": "^6.35.0",
     "react": "^18.3.1",

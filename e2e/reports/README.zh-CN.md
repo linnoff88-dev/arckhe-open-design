@@ -11,7 +11,7 @@
 - `junit.xml`：JUnit 格式结果，方便接 CI
 - `test-results/`：失败用例的截图、trace、error-context 等原始附件
 
-每次执行 `pnpm run test:ui`（或 `pnpm --filter @open-design/e2e test:ui`）前，系统会先自动清理旧的：
+每次执行 `pnpm run test:ui`（或 `pnpm --filter @arckhe-open-design/e2e test:ui`）前，系统会先自动清理旧的：
 
 - `e2e/.od-data/`
 - `e2e/reports/test-results/`
@@ -26,8 +26,8 @@
 
 如果你想快速判断“这次到底测了什么、有没有过”，先看：
 
-- [latest.md](/Users/mac/open-design/open-design/e2e/reports/latest.md)
-- [ui-test-report.html](/Users/mac/open-design/open-design/e2e/reports/ui-test-report.html)
+- [latest.md](/Users/mac/arckhe-open-design/e2e/reports/latest.md)
+- [ui-test-report.html](/Users/mac/arckhe-open-design/e2e/reports/ui-test-report.html)
 
 它会包含：
 

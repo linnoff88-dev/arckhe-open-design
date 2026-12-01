@@ -30,7 +30,7 @@ describe('app version helpers', () => {
   it('detects packaged runtimes without sidecar protocol knowledge', () => {
     expect(isPackagedRuntime({ resourcesPath: '/Applications/Open Design.app/Contents/Resources' })).toBe(true);
     expect(isPackagedRuntime({
-      execPath: '/Applications/Open Design.app/Contents/Resources/open-design/bin/node',
+      execPath: '/Applications/Open Design.app/Contents/Resources/arckhe-open-design/bin/node',
       platform: 'darwin',
     })).toBe(true);
     expect(isPackagedRuntime({
@@ -38,7 +38,7 @@ describe('app version helpers', () => {
       platform: 'win32',
     })).toBe(true);
     expect(isPackagedRuntime({
-      execPath: '/opt/Open Design/resources/open-design/bin/node',
+      execPath: '/opt/Open Design/resources/arckhe-open-design/bin/node',
       platform: 'linux',
     })).toBe(true);
     expect(isPackagedRuntime({ execPath: '/usr/local/bin/node', platform: 'linux' })).toBe(false);

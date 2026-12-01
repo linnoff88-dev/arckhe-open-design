@@ -15,14 +15,14 @@ import {
   type DaemonStatusSnapshot,
   type SidecarStamp,
   type WebStatusSnapshot,
-} from "@open-design/sidecar-proto";
+} from "@arckhe-open-design/sidecar-proto";
 import {
   createSidecarLaunchEnv,
   requestJsonIpc,
   resolveAppIpcPath,
   type SidecarRuntimeContext,
-} from "@open-design/sidecar";
-import { createProcessStampArgs, stopProcesses, waitForProcessExit } from "@open-design/platform";
+} from "@arckhe-open-design/sidecar";
+import { createProcessStampArgs, stopProcesses, waitForProcessExit } from "@arckhe-open-design/platform";
 
 import type { PackagedNamespacePaths } from "./paths.js";
 
@@ -216,7 +216,7 @@ export async function startPackagedSidecars(
   try {
     const daemon = await spawnSidecarChild({
       app: APP_KEYS.DAEMON,
-      entryPath: resolveSidecarEntry("@open-design/daemon", "sidecar"),
+      entryPath: resolveSidecarEntry("@arckhe-open-design/daemon", "sidecar"),
       env: {
         [SIDECAR_ENV.DAEMON_PORT]: "0",
         // Packaged daemon managed paths are deliberately delivered through
@@ -238,7 +238,7 @@ export async function startPackagedSidecars(
 
     const web = await spawnSidecarChild({
       app: APP_KEYS.WEB,
-      entryPath: resolveSidecarEntry("@open-design/web", "sidecar"),
+      entryPath: resolveSidecarEntry("@arckhe-open-design/web", "sidecar"),
       env: {
         [SIDECAR_ENV.DAEMON_PORT]: extractPort(daemonStatus.url),
         [SIDECAR_ENV.WEB_PORT]: "0",
