@@ -207,7 +207,7 @@ The 9-section DESIGN.md format is **not invented by OD**; it's the [awesome-clau
 ## Agent Prompt Guide
 ```
 
-Full schema and examples: [`schemas/design-system.md`](schemas/design-system.md) and [`examples/DESIGN.sample.md`](examples/DESIGN.sample.md) (TODO).
+Full schema and examples: [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/) and [`examples/DESIGN.sample.md`](examples/DESIGN.sample.md) (TODO).
 
 ## 6. Skill installation
 

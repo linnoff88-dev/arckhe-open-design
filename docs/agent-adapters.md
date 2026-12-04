@@ -12,7 +12,7 @@ The adapter layer is OD's most load-bearing design decision. We delegate the **e
 
 ## 1. Adapter interface (TypeScript)
 
-Every adapter implements this interface. Full types in [`schemas/adapter.md`](schemas/adapter.md) (TODO).
+Every adapter implements this interface. Full types in [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/) (TODO).
 
 ```ts
 interface AgentAdapter {

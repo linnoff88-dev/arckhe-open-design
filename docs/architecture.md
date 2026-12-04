@@ -269,7 +269,7 @@ POST /api/chat              -> text/event-stream
 POST /api/artifacts/save
 ```
 
-Full schema in [`schemas/protocol.md`](schemas/protocol.md) (TODO: write).
+Full schema in [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/) (TODO: write).
 
 ## 8. Deployment
 
