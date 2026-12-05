@@ -767,7 +767,7 @@ async function renderVolcengineVideo(ctx, credentials, onProgress) {
   const ratio = volcengineRatioFor(ctx.aspect);
   const durationSec = ctx.length || 5;
   const resolution = '720p';
-  const promptText = (ctx.prompt && ctx.prompt.trim()) || 'A short cARCKHÉtic clip.';
+  const promptText = (ctx.prompt && ctx.prompt.trim()) || 'A short cinematic clip.';
   const suffixFlags = [];
   if (!/--resolution\b/.test(promptText)) suffixFlags.push(`--resolution ${resolution}`);
   if (!/--duration\b/.test(promptText)) suffixFlags.push(`--duration ${durationSec}`);

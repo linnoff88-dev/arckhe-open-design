@@ -156,7 +156,7 @@ The visually distinctive skills you'll most likely run first. Each ships a real 
 <tr>
 <td width="50%" valign="top">
 <a href="skills/social-carousel/"><img src="docs/screenshots/skills/social-carousel.png" alt="social-carousel" /></a><br/>
-<sub><b><a href="skills/social-carousel/"><code>social-carousel</code></a></b> · <i>prototype</i><br/>Three-card 1080×1080 social-media carousel — cARCKHÉtic panels with display headlines that connect across the series, brand mark, loop affordance.</sub>
+<sub><b><a href="skills/social-carousel/"><code>social-carousel</code></a></b> · <i>prototype</i><br/>Three-card 1080×1080 social-media carousel — cinematic panels with display headlines that connect across the series, brand mark, loop affordance.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="skills/sprite-animation/"><img src="docs/screenshots/skills/sprite-animation.png" alt="sprite-animation" /></a><br/>

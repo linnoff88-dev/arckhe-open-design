@@ -1,157 +1,73 @@
-<!doctype html>
-<html lang="en">
-  <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Audio jingle — example</title>
-    <style>
-      :root {
-        --bg: #f5efe5;
-        --panel: #ffffff;
-        --ink: #1c1b1a;
-        --muted: #8b8579;
-        --accent: #c96442;
-        --grid: #e6dfd1;
-      }
-      * { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
-        font-family: 'Iowan Old Style', 'Charter', Georgia, serif; }
-      body { min-height: 100dvh; display: grid; place-items: center; padding: 32px; }
-      .card {
-        width: min(640px, 92vw);
-        background: var(--panel);
-        border-radius: 8px;
-        padding: 26px 28px 22px;
-        box-shadow: 0 16px 40px rgba(28,27,26,0.10), 0 1px 2px rgba(28,27,26,0.05);
-        border: 1px solid rgba(28,27,26,0.06);
-      }
-      .row1 { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-      .icon {
-        width: 44px; height: 44px; border-radius: 50%;
-        background: var(--accent); color: #fff;
-        display: grid; place-items: center;
-        box-shadow: 0 6px 18px rgba(201, 100, 66, 0.35);
-      }
-      .icon svg { width: 22px; height: 22px; }
-      .title { margin: 0; font-size: 20px; line-height: 1.2; }
-      .sub { font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-        font-size: 11px; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px; }
-
-      .wave {
-        display: flex; align-items: end; gap: 3px;
-        height: 96px; padding: 0 4px;
-        border-top: 1px dashed var(--grid);
-        border-bottom: 1px dashed var(--grid);
-      }
-      .wave span {
-        flex: 1; background: linear-gradient(180deg, var(--accent), #a4502f);
-        border-radius: 2px;
-        animation: bob 2s ease-in-out infinite;
-        animation-delay: var(--d, 0s);
-      }
-      @keyframes bob {
-        0%, 100% { height: var(--h, 30%); }
-        50% { height: calc(var(--h, 30%) * 1.6); }
-      }
-
-      .transport {
-        margin-top: 14px;
-        display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px;
-        align-items: center;
-      }
-      .play {
-        width: 36px; height: 36px; border-radius: 50%;
-        background: var(--ink); color: #fff;
-        display: grid; place-items: center;
-      }
-      .timeline {
-        height: 4px; border-radius: 2px;
-        background: linear-gradient(90deg, var(--accent) 0 32%, var(--grid) 32% 100%);
-      }
-      .time {
-        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-        font-size: 11px; color: var(--muted);
-        letter-spacing: 0.08em;
-      }
-      .badge {
-        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-        font-size: 10px; color: var(--accent);
-        letter-spacing: 0.18em; text-transform: uppercase;
-        padding: 4px 8px; border-radius: 999px;
-        background: rgba(201, 100, 66, 0.1);
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-  </head>
-  <body>
-    <div class="card">
-      <div class="row1">
-        <div class="icon" aria-hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        </div>
-        <div>
-          <h1 class="title">A 30s coffee-shop launch jingle.</h1>
-          <div class="sub">suno-v5 · 92 BPM · loop-friendly tail</div>
-        </div>
-      </div>
-      <div class="wave" aria-hidden>
-        <span style="--h:24%;--d:0s"></span>
-        <span style="--h:38%;--d:.05s"></span>
-        <span style="--h:52%;--d:.1s"></span>
-        <span style="--h:64%;--d:.15s"></span>
-        <span style="--h:48%;--d:.2s"></span>
-        <span style="--h:70%;--d:.25s"></span>
-        <span style="--h:42%;--d:.3s"></span>
-        <span style="--h:58%;--d:.35s"></span>
-        <span style="--h:36%;--d:.4s"></span>
-        <span style="--h:62%;--d:.45s"></span>
-        <span style="--h:26%;--d:.5s"></span>
-        <span style="--h:50%;--d:.55s"></span>
-        <span style="--h:34%;--d:.6s"></span>
-        <span style="--h:46%;--d:.65s"></span>
-        <span style="--h:58%;--d:.7s"></span>
-        <span style="--h:30%;--d:.75s"></span>
-        <span style="--h:44%;--d:.8s"></span>
-        <span style="--h:54%;--d:.85s"></span>
-        <span style="--h:28%;--d:.9s"></span>
-        <span style="--h:48%;--d:.95s"></span>
-      </div>
-      <div class="transport">
-        <div class="play" aria-hidden>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 4v16l14-8z"/></svg>
-        </div>
-        <div class="timeline" aria-hidden></div>
-        <span class="time">00:09 / 00:30</span>
-        <span class="badge">MP3</span>
-      </div>
-    </div>
-  </body>
-</html>
+<!doctype html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Audio jingle — example</title> <style>:root{--bg:#f5efe5;--panel:#ffffff;--ink:#1c1b1a;--muted:#8b8579;--accent:#c96442;--grid:#e6dfd1}*{box-sizing:border-box}body,html{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Iowan Old Style',Charter,Georgia,serif}body{min-height:100dvh;display:grid;place-items:center;padding:32px}.card{width:min(640px,92vw);background:var(--panel);border-radius:8px;padding:26px 28px 22px;box-shadow:0 16px 40px rgba(28,27,26,.1),0 1px 2px rgba(28,27,26,.05);border:1px solid rgba(28,27,26,.06)}.row1{display:flex;align-items:center;gap:14px;margin-bottom:18px}.icon{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(201,100,66,.35)}.icon svg{width:22px;height:22px}.title{margin:0;font-size:20px;line-height:1.2}.sub{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}.wave{display:flex;align-items:end;gap:3px;height:96px;padding:0 4px;border-top:1px dashed var(--grid);border-bottom:1px dashed var(--grid)}.wave span{flex:1;background:linear-gradient(180deg,var(--accent),#a4502f);border-radius:2px;animation:bob 2s ease-in-out infinite;animation-delay:var(--d, 0s)}@keyframes bob{0%,100%{height:var(--h,30%)}50%{height:calc(var(--h,30%) * 1.6)}}.transport{margin-top:14px;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center}.play{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.timeline{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) 0 32%,var(--grid) 32% 100%)}.time{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;color:var(--muted);letter-spacing:.08em}.badge{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:10px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(201,100,66,.1)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="card"> <div class="row1"> <div class="icon" aria-hidden> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> </div> <div> <h1 class="title">A 30s coffee-shop launch jingle.</h1> <div class="sub">suno-v5 · 92 BPM · loop-friendly tail</div> </div> </div> <div class="wave" aria-hidden> <span style="--h:24%;--d:0s"></span> <span style="--h:38%;--d:.05s"></span> <span style="--h:52%;--d:.1s"></span> <span style="--h:64%;--d:.15s"></span> <span style="--h:48%;--d:.2s"></span> <span style="--h:70%;--d:.25s"></span> <span style="--h:42%;--d:.3s"></span> <span style="--h:58%;--d:.35s"></span> <span style="--h:36%;--d:.4s"></span> <span style="--h:62%;--d:.45s"></span> <span style="--h:26%;--d:.5s"></span> <span style="--h:50%;--d:.55s"></span> <span style="--h:34%;--d:.6s"></span> <span style="--h:46%;--d:.65s"></span> <span style="--h:58%;--d:.7s"></span> <span style="--h:30%;--d:.75s"></span> <span style="--h:44%;--d:.8s"></span> <span style="--h:54%;--d:.85s"></span> <span style="--h:28%;--d:.9s"></span> <span style="--h:48%;--d:.95s"></span> </div> <div class="transport"> <div class="play" aria-hidden> <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 4v16l14-8z"/></svg> </div> <div class="timeline" aria-hidden></div> <span class="time">00:09 / 00:30</span> <span class="badge">MP3</span> </div> </div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

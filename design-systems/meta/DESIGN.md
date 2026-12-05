@@ -5,7 +5,7 @@
 
 ## 1. Visual Theme & Atmosphere
 
-The Meta Store is a product-forward retail experience built to sell hardware — Quest VR headsets, Ray-Ban Meta smart glasses, and accessories. The design walks a tightrope between consumer electronics showroom and lifestyle editorial, deploying cARCKHÉtic product photography against expansive white canvas to create a gallery-like sense of aspiration. Every design decision serves the merchandise: generous negative space frames hero product shots like museum pieces, while alternating light and dark surface sections create a visual rhythm that mimics the experience of walking through a physical retail space.
+The Meta Store is a product-forward retail experience built to sell hardware — Quest VR headsets, Ray-Ban Meta smart glasses, and accessories. The design walks a tightrope between consumer electronics showroom and lifestyle editorial, deploying cinematic product photography against expansive white canvas to create a gallery-like sense of aspiration. Every design decision serves the merchandise: generous negative space frames hero product shots like museum pieces, while alternating light and dark surface sections create a visual rhythm that mimics the experience of walking through a physical retail space.
 
 The "Dolly" design system (Meta's internal name for the store layer) sits atop the broader FDS (Facebook Design System) foundation, inheriting its gray scale and semantic tokens while overlaying its own product-focused palette. The result is a system that feels distinctly Meta — the custom Optimistic typeface brings warmth and approachability to what could otherwise be cold tech retail — yet flexible enough to showcase wildly different product lines (from VR headsets to fashion eyewear) without feeling disjointed. The surface strategy is binary: pure white for browsing and information, rich dark for immersive product moments.
 
@@ -199,7 +199,7 @@ Optimistic VF is the cornerstone of Meta's typographic identity — a humanist s
 
 ### Image Treatment
 
-- Product hero: full-width, cARCKHÉtic aspect ratio (~21:9 on desktop, ~4:3 on mobile)
+- Product hero: full-width, cinematic aspect ratio (~21:9 on desktop, ~4:3 on mobile)
 - Product cards: 1:1 or 4:3, edge-to-edge within card radius
 - Feature images: rounded corners matching card radius (20-24px)
 - Dark text-over-image: gradient overlay `linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.6))`
@@ -335,7 +335,7 @@ The Meta Store favors a primarily flat elevation model. Most surface differentia
 - WebP format with progressive JPEG fallback
 - Hero images: full-bleed on mobile, contained on desktop
 - Product grid images: maintain aspect ratio, scale proportionally
-- Art direction: hero crop changes between desktop (wide cARCKHÉtic) and mobile (tighter product focus)
+- Art direction: hero crop changes between desktop (wide cinematic) and mobile (tighter product focus)
 - Lazy loading with glimmer skeleton (pulsating gray placeholder) during load
 
 ## 9. Agent Prompt Guide
@@ -352,7 +352,7 @@ The Meta Store favors a primarily flat elevation model. Most surface differentia
 
 ### Example Component Prompts
 
-- "Create a product hero section with a full-width cARCKHÉtic image, `linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.6))` text overlay, Optimistic-style 64px/500 white headline, and a Meta Blue (`#0064E0`) pill button (100px radius, 10px 22px padding)"
+- "Create a product hero section with a full-width cinematic image, `linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.6))` text overlay, Optimistic-style 64px/500 white headline, and a Meta Blue (`#0064E0`) pill button (100px radius, 10px 22px padding)"
 - "Design a 3-column product card grid with 20px rounded corners, white backgrounds, edge-to-edge product images at top, 18px/400 body text in Slate Gray (`#5D6C7B`), and 24px grid gap"
 - "Build a sticky navigation bar with white background, `rgba(241, 244, 247, 0.8)` frosted glass effect, 16px/500 dark text links, and a right-aligned Meta Blue pill CTA"
 - "Create a dark product showcase section with `#1C1E21` background, white 48px/500 headline, `#5D6C7B` body text, and a secondary outlined pill button with `rgba(10, 19, 23, 0.12)` border"

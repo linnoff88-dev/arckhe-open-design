@@ -1,18 +1,18 @@
 # Design System Inspired by Bugatti
 
 > Category: Automotive
-> Hypercar brand. CARCKHÉ-black canvas, monochrome austerity, monumental display type.
+> Hypercar brand. Cinema-black canvas, monochrome austerity, monumental display type.
 
 ## 1. Visual Theme & Atmosphere
 
-Bugatti.com does not behave like a website — it behaves like a feature-length car film that a visitor happens to be standing inside. The canvas is pure `#000000`, the only color that appears at rest is white, and the entire page is carried by full-bleed hero video and photography with a single typographic moment laid over the top. There are no cards, no grids, no promotional modules, no newsletter signups, no three-column editorial layouts. It is one continuous cARCKHÉ-black channel, interrupted only by the cars themselves and a few pill-shaped calls to action that quietly say things like "EXPLORE OUR OPPORTUNITIES" in ALL CAPS monospace.
+Bugatti.com does not behave like a website — it behaves like a feature-length car film that a visitor happens to be standing inside. The canvas is pure `#000000`, the only color that appears at rest is white, and the entire page is carried by full-bleed hero video and photography with a single typographic moment laid over the top. There are no cards, no grids, no promotional modules, no newsletter signups, no three-column editorial layouts. It is one continuous cinema-black channel, interrupted only by the cars themselves and a few pill-shaped calls to action that quietly say things like "EXPLORE OUR OPPORTUNITIES" in ALL CAPS monospace.
 
 The single most distinctive move in the entire system is **scale**: the `Bugatti Display` typeface runs at **288px** at hero moments. Two hundred and eighty-eight pixels. That is not a typo — the dembrandt sweep extracted a heading style rendered at an 18rem size, ALL CAPS, line-height 1.0, meant to be read the way you read a brand mark on the front of a Chiron: from across a showroom floor. At 288px the headline is no longer text, it is architecture. The secondary display scale of 60px feels almost miniature next to it, and the 36px mid-display feels like fine print. This typographic hierarchy is the most extreme of any production brand website in this catalog, and it is what gives Bugatti.com its sculptural, couture-showroom presence.
 
 The other signature is **monochromatic austerity**. The entire homepage uses exactly three colors at rest: `#000000`, `#ffffff`, and `#999999` (mid gray for disabled/tertiary states). There is no accent, no brand blue, no hazard color, no commerce orange, no gradient wash. The designers have made a conscious decision that Bugatti's color system should be the car paint itself — the page is a black velvet display stand, and the only color that exists is whatever blue-on-black lacquer the hero vehicle happens to be wearing today. This discipline is the exact opposite of PlayStation's PlayStation Blue or The Verge's Jelly Mint: Bugatti refuses to compete with its own product.
 
 **Key Characteristics:**
-- CARCKHÉ-black `#000000` canvas for the entire page — no gradients, no tints, no accents
+- Cinema-black `#000000` canvas for the entire page — no gradients, no tints, no accents
 - 288px `Bugatti Display` ALL-CAPS headline — the most extreme display scale in the catalog
 - Three-font custom family: `Bugatti Display` (sculptural), `Bugatti Monospace` (UI labels), `Bugatti Text Regular` (body)
 - Monochrome-only palette: black, white, and a single `#999999` mid gray for tertiary/disabled
@@ -158,12 +158,12 @@ The 1.00 line-height and 288px display scale both assume the **proprietary Bugat
 - **Inline spacing**: 4–12px between stacked labels; the big jump to 36/48/64 happens between content blocks.
 
 ### Grid & Container
-- **Max width**: 1720px (dembrandt detected breakpoints up to 1720). The site scales to ultra-wide for luxury showroom displays and wide cARCKHÉ monitors.
+- **Max width**: 1720px (dembrandt detected breakpoints up to 1720). The site scales to ultra-wide for luxury showroom displays and wide cinema monitors.
 - **Column patterns**: there is essentially no multi-column grid on the homepage — it is a stack of single full-width blocks. When deeper pages need columns (configurator, atelier, technical specs), they use a 12-column Tailwind-based grid.
 - **Outer padding**: minimal. Most sections bleed to the viewport edge, with padding only applied to the overlaid text and CTA block (typically 48–64px from the bottom-center).
 
 ### Whitespace Philosophy
-Bugatti's whitespace philosophy is **cARCKHÉtic negative space** — the page is 90% empty even when content is present, because the content is usually a video or photograph of a single car. The rhythm is: full-bleed media → monumental headline → single pill CTA → scroll → next full-bleed media. There is no "information density" anywhere. The page breathes the way a museum breathes, with each exhibit getting its own silent room.
+Bugatti's whitespace philosophy is **cinematic negative space** — the page is 90% empty even when content is present, because the content is usually a video or photograph of a single car. The rhythm is: full-bleed media → monumental headline → single pill CTA → scroll → next full-bleed media. There is no "information density" anywhere. The page breathes the way a museum breathes, with each exhibit getting its own silent room.
 
 ### Border Radius Scale
 - **0** — default for all media and the hero canvas
@@ -196,7 +196,7 @@ None. Zero gradients (except the subtle text-legibility vignette), zero blurs, z
 - **Do** use 9999px border radius for primary buttons — full pill, thin 1px white outline, transparent fill.
 - **Do** use full-bleed video and photography for every hero section. The product is the UI.
 - **Do** maintain line-height 1.00–1.11 on display headlines. Tight leading is the architecture.
-- **Do** treat whitespace like cARCKHÉtic negative space — give every block its own silent room.
+- **Do** treat whitespace like cinematic negative space — give every block its own silent room.
 
 ### Don't
 - **Don't** introduce accent colors. No blue, no red, no commerce orange, no hover cyan, no warning red. The palette is black, white, and one gray.

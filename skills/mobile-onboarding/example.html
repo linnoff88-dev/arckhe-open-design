@@ -1,207 +1,73 @@
-<!doctype html>
-<html lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Lull · Mobile onboarding</title>
-<style>
-  :root {
-    --canvas: #efece4;
-    --ink: #232118;
-    --muted: #76715f;
-    --accent: #c66e3a;
-    --warm: #e8a76e;
-    --display: 'Iowan Old Style', 'Charter', Georgia, serif;
-    --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--canvas); font-family: var(--body); color: var(--ink); }
-  .stage {
-    min-height: 100vh;
-    padding: 56px 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(232,167,110,0.35), transparent 70%),
-      radial-gradient(ellipse 80% 50% at 50% 110%, rgba(198,110,58,0.16), transparent 70%),
-      var(--canvas);
-  }
-  .stage h1 {
-    font-family: var(--display);
-    font-size: 28px;
-    margin: 0;
-    letter-spacing: -0.005em;
-  }
-  .stage p.lede { color: var(--muted); margin: 0; max-width: 50ch; text-align: center; }
-
-  .phones {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    gap: 36px;
-    align-items: center;
-  }
-  .phone {
-    width: 320px;
-    aspect-ratio: 9 / 19.5;
-    background: #fff;
-    border-radius: 44px;
-    border: 8px solid #1a1814;
-    overflow: hidden;
-    position: relative;
-    box-shadow:
-      0 32px 60px rgba(28,27,26,0.18),
-      0 12px 18px rgba(28,27,26,0.08);
-    display: flex;
-    flex-direction: column;
-  }
-  .phone .notch {
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 100px; height: 22px;
-    background: #1a1814;
-    border-bottom-left-radius: 14px;
-    border-bottom-right-radius: 14px;
-    z-index: 5;
-  }
-  .statusbar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 24px 4px;
-    font-size: 12.5px; font-weight: 600; color: var(--ink);
-  }
-  .statusbar .right { display: flex; gap: 6px; align-items: center; font-size: 11px; }
-  .status-icon { display: inline-block; width: 14px; height: 8px; background: var(--ink); border-radius: 2px; }
-
-  .phone-body {
-    flex: 1;
-    padding: 18px 24px 24px;
-    display: flex;
-    flex-direction: column;
-  }
-  .phone-top { display: flex; justify-content: flex-end; align-items: center; }
-  .skip { font-size: 13px; color: var(--muted); }
-
-  .hero { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 0; }
-  .hero .art { width: 220px; height: 220px; }
-
-  .copy { display: flex; flex-direction: column; gap: 10px; padding: 14px 4px; }
-  .copy h2 { font-family: var(--display); font-size: 30px; line-height: 1.1; margin: 0; letter-spacing: -0.01em; font-weight: 700; }
-  .copy p { color: var(--muted); margin: 0; font-size: 15px; line-height: 1.5; }
-
-  .pager { display: flex; justify-content: center; gap: 6px; padding: 14px 0 8px; }
-  .pager span { width: 6px; height: 6px; border-radius: 50%; background: rgba(35,33,24,0.18); }
-  .pager span.active { width: 22px; background: var(--accent); border-radius: 999px; }
-
-  .cta {
-    background: var(--ink); color: #fef9ee;
-    padding: 16px 22px; border-radius: 999px;
-    text-align: center; font-weight: 600; font-size: 15px;
-  }
-  .alt { text-align: center; color: var(--muted); padding-top: 12px; font-size: 13px; }
-  .alt a { color: var(--accent); font-weight: 600; }
-
-  /* Phone 3 — sign-in */
-  .signin-options { display: flex; flex-direction: column; gap: 10px; }
-  .opt { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 1px solid rgba(35,33,24,0.12); border-radius: 14px; font-weight: 500; font-size: 14.5px; }
-  .opt .glyph { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
-  .opt.apple .glyph { background: #000; }
-  .opt.google .glyph { background: linear-gradient(135deg, #ea4335, #fbbc05, #34a853, #4285f4); }
-  .opt.email .glyph { background: var(--accent); }
-
-  .terms { font-size: 11px; color: var(--muted); text-align: center; padding-top: 14px; line-height: 1.5; }
-  .terms a { color: var(--accent); }
-
-  @media (max-width: 1100px) {
-    .phones { grid-template-columns: 1fr; }
-    .phone { width: 92vw; max-width: 360px; }
-  }
-</style>
-</head>
-<body>
-<div class="stage">
-  <h1>Lull · onboarding flow</h1>
-  <p class="lede">Three screens, one tone of voice. Designed in the Lull design system — warm canvas, serif headings, single accent.</p>
-
-  <div class="phones">
-    <!-- Screen 1: welcome -->
-    <div class="phone">
-      <div class="notch"></div>
-      <div class="statusbar"><span>9:41</span><div class="right"><span>5G</span><span class="status-icon"></span></div></div>
-      <div class="phone-body">
-        <div class="phone-top"><span class="skip">Skip</span></div>
-        <div class="hero">
-          <svg class="art" viewBox="0 0 220 220">
-            <defs>
-              <radialGradient id="moon1" cx="50%" cy="40%" r="60%">
-                <stop offset="0%" stop-color="#fcebd0"/>
-                <stop offset="100%" stop-color="#e8a76e"/>
-              </radialGradient>
-            </defs>
-            <circle cx="110" cy="110" r="78" fill="url(#moon1)"/>
-            <circle cx="146" cy="92" r="14" fill="#fff" opacity="0.6"/>
-            <circle cx="78" cy="74" r="3" fill="#c66e3a" opacity="0.7"/>
-            <circle cx="60" cy="120" r="2" fill="#c66e3a" opacity="0.5"/>
-            <circle cx="170" cy="140" r="2.5" fill="#c66e3a" opacity="0.6"/>
-            <path d="M 30 200 Q 110 170 200 200 L 200 220 L 30 220 Z" fill="#c66e3a" opacity="0.18"/>
-          </svg>
-        </div>
-        <div class="copy">
-          <h2>Quiet beats noise.</h2>
-          <p>Twelve minutes a day. A practice that fits in a coffee break. No streaks, no badges — just a calmer evening.</p>
-        </div>
-        <div class="pager"><span class="active"></span><span></span><span></span></div>
-        <div class="cta">Continue</div>
-      </div>
-    </div>
-
-    <!-- Screen 2: value props -->
-    <div class="phone">
-      <div class="notch"></div>
-      <div class="statusbar"><span>9:41</span><div class="right"><span>5G</span><span class="status-icon"></span></div></div>
-      <div class="phone-body">
-        <div class="phone-top"><span class="skip">Skip</span></div>
-        <div class="hero">
-          <svg class="art" viewBox="0 0 220 220">
-            <rect x="38" y="48" width="144" height="100" rx="14" fill="#fff" stroke="#c66e3a" stroke-width="1.5"/>
-            <rect x="56" y="68" width="56" height="6" rx="3" fill="#c66e3a"/>
-            <rect x="56" y="84" width="100" height="4" rx="2" fill="#76715f" opacity="0.4"/>
-            <rect x="56" y="96" width="80" height="4" rx="2" fill="#76715f" opacity="0.4"/>
-            <rect x="56" y="116" width="40" height="20" rx="10" fill="#c66e3a"/>
-            <circle cx="170" cy="160" r="22" fill="#e8a76e"/>
-            <path d="M 162 160 L 168 166 L 178 154" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="copy">
-          <h2>Practice that meets you where you are.</h2>
-          <p>Adaptive sessions that get shorter on busy days, deeper on quiet ones. The kind of routine that survives a Wednesday.</p>
-        </div>
-        <div class="pager"><span></span><span class="active"></span><span></span></div>
-        <div class="cta">Continue</div>
-      </div>
-    </div>
-
-    <!-- Screen 3: sign in -->
-    <div class="phone">
-      <div class="notch"></div>
-      <div class="statusbar"><span>9:41</span><div class="right"><span>5G</span><span class="status-icon"></span></div></div>
-      <div class="phone-body">
-        <div class="phone-top"><span class="skip">Help</span></div>
-        <div style="padding: 24px 0;">
-          <h2 style="font-family: var(--display); font-size: 32px; margin: 0 0 8px; letter-spacing: -0.01em; line-height: 1.05; font-weight: 700;">Make a place for it.</h2>
-          <p style="margin: 0; color: var(--muted); font-size: 15px;">Save your sessions across devices. We don't email, we don't share.</p>
-        </div>
-        <div class="signin-options">
-          <div class="opt apple"><span class="glyph"></span>Continue with Apple</div>
-          <div class="opt google"><span class="glyph"></span>Continue with Google</div>
-          <div class="opt email"><span class="glyph">@</span>Continue with email</div>
-        </div>
-        <div style="flex: 1;"></div>
-        <div class="terms">By continuing, you agree to Lull's <a>Terms</a> and <a>Privacy Policy</a>.</div>
-        <div class="pager"><span></span><span></span><span class="active"></span></div>
-      </div>
-    </div>
-  </div>
-</div>
-</body>
-</html>
+<!doctype html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Lull · Mobile onboarding</title> <style>:root{--canvas:#efece4;--ink:#232118;--muted:#76715f;--accent:#c66e3a;--warm:#e8a76e;--display:'Iowan Old Style','Charter',Georgia,serif;--body:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--canvas);font-family:var(--body);color:var(--ink)}.stage{min-height:100vh;padding:56px 32px;display:flex;flex-direction:column;align-items:center;gap:32px;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(232,167,110,.35),transparent 70%),radial-gradient(ellipse 80% 50% at 50% 110%,rgba(198,110,58,.16),transparent 70%),var(--canvas)}.stage h1{font-family:var(--display);font-size:28px;margin:0;letter-spacing:-.005em}.stage p.lede{color:var(--muted);margin:0;max-width:50ch;text-align:center}.phones{display:grid;grid-template-columns:repeat(3,auto);gap:36px;align-items:center}.phone{width:320px;aspect-ratio:9/19.5;background:#fff;border-radius:44px;border:8px solid #1a1814;overflow:hidden;position:relative;box-shadow:0 32px 60px rgba(28,27,26,.18),0 12px 18px rgba(28,27,26,.08);display:flex;flex-direction:column}.phone .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:22px;background:#1a1814;border-bottom-left-radius:14px;border-bottom-right-radius:14px;z-index:5}.statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 4px;font-size:12.5px;font-weight:600;color:var(--ink)}.statusbar .right{display:flex;gap:6px;align-items:center;font-size:11px}.status-icon{display:inline-block;width:14px;height:8px;background:var(--ink);border-radius:2px}.phone-body{flex:1;padding:18px 24px 24px;display:flex;flex-direction:column}.phone-top{display:flex;justify-content:flex-end;align-items:center}.skip{font-size:13px;color:var(--muted)}.hero{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 0}.hero .art{width:220px;height:220px}.copy{display:flex;flex-direction:column;gap:10px;padding:14px 4px}.copy h2{font-family:var(--display);font-size:30px;line-height:1.1;margin:0;letter-spacing:-.01em;font-weight:700}.copy p{color:var(--muted);margin:0;font-size:15px;line-height:1.5}.pager{display:flex;justify-content:center;gap:6px;padding:14px 0 8px}.pager span{width:6px;height:6px;border-radius:50%;background:rgba(35,33,24,.18)}.pager span.active{width:22px;background:var(--accent);border-radius:999px}.cta{background:var(--ink);color:#fef9ee;padding:16px 22px;border-radius:999px;text-align:center;font-weight:600;font-size:15px}.alt{text-align:center;color:var(--muted);padding-top:12px;font-size:13px}.alt a{color:var(--accent);font-weight:600}.signin-options{display:flex;flex-direction:column;gap:10px}.opt{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid rgba(35,33,24,.12);border-radius:14px;font-weight:500;font-size:14.5px}.opt .glyph{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}.opt.apple .glyph{background:#000}.opt.google .glyph{background:linear-gradient(135deg,#ea4335,#fbbc05,#34a853,#4285f4)}.opt.email .glyph{background:var(--accent)}.terms{font-size:11px;color:var(--muted);text-align:center;padding-top:14px;line-height:1.5}.terms a{color:var(--accent)}@media (max-width:1100px){.phones{grid-template-columns:1fr}.phone{width:92vw;max-width:360px}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="stage"> <h1>Lull · onboarding flow</h1> <p class="lede">Three screens, one tone of voice. Designed in the Lull design system — warm canvas, serif headings, single accent.</p> <div class="phones"> <div class="phone"> <div class="notch"></div> <div class="statusbar"><span>9:41</span><div class="right"><span>5G</span><span class="status-icon"></span></div></div> <div class="phone-body"> <div class="phone-top"><span class="skip">Skip</span></div> <div class="hero"> <svg class="art" viewBox="0 0 220 220"> <defs> <radialGradient id="moon1" cx="50%" cy="40%" r="60%"> <stop offset="0%" stop-color="#fcebd0"/> <stop offset="100%" stop-color="#e8a76e"/> </radialGradient> </defs> <circle cx="110" cy="110" r="78" fill="url(#moon1)"/> <circle cx="146" cy="92" r="14" fill="#fff" opacity="0.6"/> <circle cx="78" cy="74" r="3" fill="#c66e3a" opacity="0.7"/> <circle cx="60" cy="120" r="2" fill="#c66e3a" opacity="0.5"/> <circle cx="170" cy="140" r="2.5" fill="#c66e3a" opacity="0.6"/> <path d="M 30 200 Q 110 170 200 200 L 200 220 L 30 220 Z" fill="#c66e3a" opacity="0.18"/> </svg> </div> <div class="copy"> <h2>Quiet beats noise.</h2> <p>Twelve minutes a day. A practice that fits in a coffee break. No streaks, no badges — just a calmer evening.</p> </div> <div class="pager"><span class="active"></span><span></span><span></span></div> <div class="cta">Continue</div> </div> </div> <div class="phone"> <div class="notch"></div> <div class="statusbar"><span>9:41</span><div class="right"><span>5G</span><span class="status-icon"></span></div></div> <div class="phone-body"> <div class="phone-top"><span class="skip">Skip</span></div> <div class="hero"> <svg class="art" viewBox="0 0 220 220"> <rect x="38" y="48" width="144" height="100" rx="14" fill="#fff" stroke="#c66e3a" stroke-width="1.5"/> <rect x="56" y="68" width="56" height="6" rx="3" fill="#c66e3a"/> <rect x="56" y="84" width="100" height="4" rx="2" fill="#76715f" opacity="0.4"/> <rect x="56" y="96" width="80" height="4" rx="2" fill="#76715f" opacity="0.4"/> <rect x="56" y="116" width="40" height="20" rx="10" fill="#c66e3a"/> <circle cx="170" cy="160" r="22" fill="#e8a76e"/> <path d="M 162 160 L 168 166 L 178 154" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/> </svg> </div> <div class="copy"> <h2>Practice that meets you where you are.</h2> <p>Adaptive sessions that get shorter on busy days, deeper on quiet ones. The kind of routine that survives a Wednesday.</p> </div> <div class="pager"><span></span><span class="active"></span><span></span></div> <div class="cta">Continue</div> </div> </div> <div class="phone"> <div class="notch"></div> <div class="statusbar"><span>9:41</span><div class="right"><span>5G</span><span class="status-icon"></span></div></div> <div class="phone-body"> <div class="phone-top"><span class="skip">Help</span></div> <div style="padding:24px 0"> <h2 style="font-family:var(--display);font-size:32px;margin:0 0 8px;letter-spacing:-.01em;line-height:1.05;font-weight:700">Make a place for it.</h2> <p style="margin:0;color:var(--muted);font-size:15px">Save your sessions across devices. We don't email, we don't share.</p> </div> <div class="signin-options"> <div class="opt apple"><span class="glyph"></span>Continue with Apple</div> <div class="opt google"><span class="glyph"></span>Continue with Google</div> <div class="opt email"><span class="glyph">@</span>Continue with email</div> </div> <div style="flex:1"></div> <div class="terms">By continuing, you agree to Lull's <a>Terms</a> and <a>Privacy Policy</a>.</div> <div class="pager"><span></span><span></span><span class="active"></span></div> </div> </div> </div> </div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

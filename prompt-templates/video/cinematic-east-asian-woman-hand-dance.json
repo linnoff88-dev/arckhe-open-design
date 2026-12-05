@@ -1,11 +1,11 @@
 {
-  "id": "cARCKHÉtic-east-asian-woman-hand-dance",
+  "id": "cinematic-east-asian-woman-hand-dance",
   "surface": "video",
-  "title": "CARCKHÉtic East Asian Woman Hand Dance",
-  "summary": "A highly detailed multi-shot cARCKHÉtic video prompt for a stylized hand dance, featuring time-coded instructions for camera movement and character actions.",
-  "category": "CARCKHÉtic",
+  "title": "Cinematic East Asian Woman Hand Dance",
+  "summary": "A highly detailed multi-shot cinematic video prompt for a stylized hand dance, featuring time-coded instructions for camera movement and character actions.",
+  "category": "Cinematic",
   "tags": [
-    "cARCKHÉtic",
+    "cinematic",
     "action"
   ],
   "model": "seedance-2.0",

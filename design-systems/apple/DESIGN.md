@@ -1,20 +1,20 @@
 # Design System Inspired by Apple
 
 > Category: Media & Consumer
-> Consumer electronics. Premium white space, SF Pro, cARCKHÉtic imagery.
+> Consumer electronics. Premium white space, SF Pro, cinematic imagery.
 
 ## 1. Visual Theme & Atmosphere
 
 Apple's web language is a precision editorial system that alternates between gallery-like calm and retail-density information blocks. The visual tone stays restrained: broad neutral canvases, quiet chrome, and product imagery given almost all of the expressive weight. The interface is engineered to disappear so hardware, materials, and finish options become the narrative foreground.
 
-Across the five analyzed pages, the rhythm is consistent but not monolithic. Marketing surfaces (homepage and Environment) use cARCKHÉtic black-and-light chaptering, while commerce surfaces (Store and Shop flows) introduce tighter spacing, more utility controls, and denser card stacks without breaking the core brand grammar. The result is one system with two gears: showcase mode and transaction mode.
+Across the five analyzed pages, the rhythm is consistent but not monolithic. Marketing surfaces (homepage and Environment) use cinematic black-and-light chaptering, while commerce surfaces (Store and Shop flows) introduce tighter spacing, more utility controls, and denser card stacks without breaking the core brand grammar. The result is one system with two gears: showcase mode and transaction mode.
 
 Typography is the stabilizer. SF Pro Display carries hero and merchandising hierarchy with compact line heights and controlled tracking, while SF Pro Text handles product metadata, navigation, filters, and dense selection UI. The typography stays understated, but the scale range is wide enough to support both billboard hero messaging and micro utility labels.
 
 **Key Characteristics:**
 - Binary section rhythm: deep black scenes (`#000000`) alternating with pale neutral fields (`#f5f5f7`)
 - Single blue accent family for action and link semantics (`#0071e3`, `#0066cc`, `#2997ff`)
-- Dual operating modes in one system: cARCKHÉtic showcase modules and dense commerce configurators
+- Dual operating modes in one system: cinematic showcase modules and dense commerce configurators
 - Heavy reliance on imagery and material finishes; UI chrome remains visually thin
 - Tight headline metrics (SF Pro Display, semibold) paired with compact body/link typography (SF Pro Text)
 - Pill and capsule geometry as signature action language (`18px` to `980px` and circular controls)
@@ -82,7 +82,7 @@ Typography is the stabilizer. SF Pro Display carries hero and merchandising hier
 | Legal/Meta | 10px | 400 | 1.30-1.47 | -0.08px | Dense metadata and legal support text |
 
 ### Principles
-- **Continuity across page types:** The same typographic DNA spans cARCKHÉtic launches and product-purchase flows, preventing a brand split between marketing and commerce.
+- **Continuity across page types:** The same typographic DNA spans cinematic launches and product-purchase flows, preventing a brand split between marketing and commerce.
 - **Compression at scale:** Display tiers use tight leading and controlled tracking to feel machined and product-first.
 - **Readable density at retail depth:** SF Pro Text balances compactness with enough vertical rhythm for long product lists and option matrices.
 - **Measured weight ladder:** 600 is the dominant emphasis weight; 700 appears selectively; 300 is used sparingly for contrast in larger lines.
@@ -124,7 +124,7 @@ Typography is the stabilizer. SF Pro Display carries hero and merchandising hier
 ### Other Distinctive Components
 - **Product Configurator Matrix:** option stacks and selectors combining chips, radio-style controls, and contextual pricing/summary blocks.
 - **Carousel Control Dots/Arrows:** circular control vocabulary in muted overlays for gallery progression.
-- **Environment Story Panels:** narrative chapters that blend editorial typography with cARCKHÉtic product/environment visuals.
+- **Environment Story Panels:** narrative chapters that blend editorial typography with cinematic product/environment visuals.
 
 ## 5. Layout Principles
 

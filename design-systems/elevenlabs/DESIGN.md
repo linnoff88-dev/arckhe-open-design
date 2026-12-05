@@ -1,7 +1,7 @@
 # Design System Inspired by ElevenLabs
 
 > Category: AI & LLM
-> AI voice platform. Dark cARCKHÉtic UI, audio-waveform aesthetics.
+> AI voice platform. Dark cinematic UI, audio-waveform aesthetics.
 
 ## 1. Visual Theme & Atmosphere
 

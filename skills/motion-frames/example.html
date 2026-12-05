@@ -1,222 +1,73 @@
-<!doctype html>
-<html lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Reach every country — Charlotte &amp; Vine</title>
-  <style>
-    :root {
-      --paper: #f3eee5;
-      --ink: #1a1816;
-      --muted: #7a766c;
-      --accent: #c0563b;
-      --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-      --mono: ui-monospace, 'JetBrains Mono', monospace;
+<!doctype html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body { background: var(--paper); color: var(--ink); font: 14px/1.5 -apple-system, system-ui, sans-serif; overflow: hidden; }
-    main {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(26,24,22,0.04), transparent 70%),
-        radial-gradient(circle, rgba(26,24,22,0.10) 1px, transparent 1.4px) 0 0 / 28px 28px,
-        var(--paper);
-      overflow: hidden;
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Reach every country — Charlotte &amp; Vine</title> <style>:root{--paper:#f3eee5;--ink:#1a1816;--muted:#7a766c;--accent:#c0563b;--serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--mono:ui-monospace,'JetBrains Mono',monospace}*{box-sizing:border-box}body,html{margin:0;height:100%}body{background:var(--paper);color:var(--ink);font:14px/1.5 -apple-system,system-ui,sans-serif;overflow:hidden}main{position:relative;width:100vw;height:100vh;background:radial-gradient(circle at 50% 50%,rgba(26,24,22,.04),transparent 70%),radial-gradient(circle,rgba(26,24,22,.1) 1px,transparent 1.4px) 0 0/28px 28px,var(--paper);overflow:hidden}.chrome{position:absolute;left:36px;right:36px;font:10px/1.4 var(--mono);color:var(--muted);letter-spacing:.18em;text-transform:uppercase}.chrome.top{top:28px;display:flex;justify-content:space-between;align-items:center}.chrome.top .right{display:flex;align-items:center;gap:22px}.chrome.top .rule{width:60px;height:1px;background:var(--ink);opacity:.6}.chrome.bot{bottom:28px;display:flex;justify-content:space-between;align-items:center}.stage{position:absolute;inset:0;display:grid;place-items:center}.composition{position:relative;width:min(78vh,78vw);aspect-ratio:1/1}.ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(26,24,22,.45);animation:spin 60s linear infinite}.ring.r2{inset:4%;border-color:rgba(26,24,22,.3);animation-duration:90s;animation-direction:reverse}.ring.r3{inset:10%;border-color:rgba(26,24,22,.22);border-style:dashed;animation-duration:180s}.ring.r4{inset:18%;border-color:rgba(26,24,22,.12);animation-duration:36s}.ring-labels{position:absolute;inset:0;animation:spin 60s linear infinite}.ring-labels span{position:absolute;left:50%;top:50%;font:12px/1 var(--serif);font-style:italic;color:var(--ink);letter-spacing:.02em;transform-origin:0 0;white-space:nowrap}.ring-labels span.l1{transform:rotate(-12deg) translate(0,-49vh)}.ring-labels span.l2{transform:rotate(34deg) translate(0,-49vh)}.ring-labels span.l3{transform:rotate(78deg) translate(0,-49vh)}.ring-labels span.l4{transform:rotate(132deg) translate(0,-49vh)}.ring-labels span.l5{transform:rotate(178deg) translate(0,-49vh)}.ring-labels span.l6{transform:rotate(224deg) translate(0,-49vh)}.ring-labels span.l7{transform:rotate(266deg) translate(0,-49vh)}.ring-labels span.l8{transform:rotate(312deg) translate(0,-49vh)}.ring-labels span i{display:inline-block;transform:rotate(0)}.globe{position:absolute;inset:22%;border-radius:50%;animation:spin 38s linear infinite reverse;transform-style:preserve-3d}.globe svg{width:100%;height:100%;display:block}.focal-dot{position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--accent);border-radius:50%;transform:translate(-50%,-50%);animation:pulse 2.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(192,86,59,.35)}.meta-tl{position:absolute;top:96px;left:56px;font:10px/1.5 var(--mono);color:var(--muted);letter-spacing:.18em;text-transform:uppercase}.meta-tl b{display:block;color:var(--ink);margin-bottom:4px;letter-spacing:.12em}.issue{position:absolute;top:96px;right:56px;font:9px/1.3 var(--mono);color:var(--muted);letter-spacing:.18em;text-align:right;text-transform:uppercase}.issue .num{font:18px/1 var(--serif);font-style:italic;color:var(--ink);display:block;letter-spacing:0;margin-bottom:4px}.headline{position:absolute;bottom:80px;left:0;right:0;text-align:center;font:38px/1.1 var(--serif);letter-spacing:-.005em;animation:type-in 1.4s cubic-bezier(.2,.7,.2,1) both}.headline .em{font-style:italic;color:var(--ink)}.headline .accent{font-style:italic;color:var(--accent);padding-left:4px;padding-right:4px}.baseline{position:absolute;bottom:56px;left:36px;right:36px;height:1px;background:rgba(26,24,22,.25)}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,86,59,.45);transform:translate(-50%,-50%) scale(1)}50%{box-shadow:0 0 0 18px rgba(192,86,59,0);transform:translate(-50%,-50%) scale(1.25)}}@keyframes type-in{from{opacity:0;letter-spacing:.06em}to{opacity:1;letter-spacing:-.005em}}@media (max-width:900px){.meta-tl{left:20px}.issue{right:20px}.headline{font-size:28px}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <main data-od-id="stage"> <div class="chrome top"> <div>ANTHROPIC LABS — APR 17 · 2026</div> <div class="right"><div class="rule"></div><div>HOW IT WORKS</div></div> </div> <div class="meta-tl"> <b>27 · CHARLOTTE × VINE</b> 19 · 2026 </div> <div class="issue"> <span class="num">175</span> LANGUAGES HAPPENING </div> <div class="stage"> <div class="composition" data-od-id="composition"> <div class="ring r1"></div> <div class="ring r2"></div> <div class="ring r3"></div> <div class="ring r4"></div> <div class="globe" data-od-id="globe"> <svg viewBox="0 0 200 200" aria-hidden="true"> <defs> <radialGradient id="globeShade" cx="35%" cy="32%" r="78%"> <stop offset="0%" stop-color="#fffaf0"/> <stop offset="60%" stop-color="#ece6da"/> <stop offset="100%" stop-color="#cfc8b9"/> </radialGradient> </defs> <circle cx="100" cy="100" r="92" fill="url(#globeShade)" stroke="rgba(26,24,22,0.35)" stroke-width="0.7"/> <g fill="none" stroke="rgba(26,24,22,0.40)" stroke-width="0.7"> <ellipse cx="100" cy="100" rx="92" ry="20"/> <ellipse cx="100" cy="100" rx="92" ry="48"/> <ellipse cx="100" cy="100" rx="92" ry="78"/> <ellipse cx="100" cy="100" rx="20" ry="92"/> <ellipse cx="100" cy="100" rx="48" ry="92"/> <ellipse cx="100" cy="100" rx="78" ry="92"/> </g> <g fill="rgba(26,24,22,0.28)" stroke="rgba(26,24,22,0.55)" stroke-width="0.6"> <path d="M 64 70 Q 78 58 96 64 L 110 78 Q 102 92 88 96 L 70 92 Q 60 84 64 70 Z"/> <path d="M 116 70 Q 138 64 156 80 Q 152 96 138 100 Q 124 96 116 86 Z"/> <path d="M 54 110 Q 72 110 84 124 Q 80 142 64 150 Q 50 138 54 110 Z"/> <path d="M 102 118 Q 124 112 146 126 Q 142 144 120 152 Q 102 144 102 118 Z"/> <path d="M 84 36 Q 98 32 112 38 L 108 50 Q 96 56 84 50 Z"/> <path d="M 80 158 Q 96 156 110 162 L 104 174 Q 90 174 80 168 Z"/> </g> </svg> </div> <div class="focal-dot"></div> </div> </div> <div class="ring-labels" data-od-id="ring-labels" aria-hidden="true"> </div> <div class="headline" data-od-id="headline"> <span class="em">Reach</span> every <span class="accent">country.</span> </div> <div class="baseline"></div> <div class="chrome bot"> <div>SIGNAL · LIVE</div> <div>BROADCASTING / 0001</div> </div> </main> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-
-    .chrome { position: absolute; left: 36px; right: 36px; font: 10px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase; }
-    .chrome.top { top: 28px; display: flex; justify-content: space-between; align-items: center; }
-    .chrome.top .right { display: flex; align-items: center; gap: 22px; }
-    .chrome.top .rule { width: 60px; height: 1px; background: var(--ink); opacity: 0.6; }
-    .chrome.bot { bottom: 28px; display: flex; justify-content: space-between; align-items: center; }
-
-    .stage {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-    }
-    .composition {
-      position: relative;
-      width: min(78vh, 78vw);
-      aspect-ratio: 1 / 1;
-    }
-
-    .ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px solid rgba(26,24,22,0.45);
-      animation: spin 60s linear infinite;
-    }
-    .ring.r2 {
-      inset: 4%;
-      border-color: rgba(26,24,22,0.30);
-      animation-duration: 90s;
-      animation-direction: reverse;
-    }
-    .ring.r3 {
-      inset: 10%;
-      border-color: rgba(26,24,22,0.22);
-      border-style: dashed;
-      animation-duration: 180s;
-    }
-    .ring.r4 {
-      inset: 18%;
-      border-color: rgba(26,24,22,0.12);
-      animation-duration: 36s;
-    }
-
-    .ring-labels { position: absolute; inset: 0; animation: spin 60s linear infinite; }
-    .ring-labels span {
-      position: absolute;
-      left: 50%; top: 50%;
-      font: 12px/1 var(--serif);
-      font-style: italic;
-      color: var(--ink);
-      letter-spacing: 0.02em;
-      transform-origin: 0 0;
-      white-space: nowrap;
-    }
-    .ring-labels span.l1 { transform: rotate(-12deg) translate(0, -49vh); }
-    .ring-labels span.l2 { transform: rotate(34deg) translate(0, -49vh); }
-    .ring-labels span.l3 { transform: rotate(78deg) translate(0, -49vh); }
-    .ring-labels span.l4 { transform: rotate(132deg) translate(0, -49vh); }
-    .ring-labels span.l5 { transform: rotate(178deg) translate(0, -49vh); }
-    .ring-labels span.l6 { transform: rotate(224deg) translate(0, -49vh); }
-    .ring-labels span.l7 { transform: rotate(266deg) translate(0, -49vh); }
-    .ring-labels span.l8 { transform: rotate(312deg) translate(0, -49vh); }
-    .ring-labels span i { display: inline-block; transform: rotate(0deg); /* counter rotation handled inside */ }
-
-    .globe {
-      position: absolute;
-      inset: 22%;
-      border-radius: 50%;
-      animation: spin 38s linear infinite reverse;
-      transform-style: preserve-3d;
-    }
-    .globe svg { width: 100%; height: 100%; display: block; }
-
-    .focal-dot {
-      position: absolute;
-      left: 50%; top: 50%;
-      width: 7px; height: 7px;
-      background: var(--accent);
-      border-radius: 50%;
-      transform: translate(-50%,-50%);
-      animation: pulse 2.6s ease-in-out infinite;
-      box-shadow: 0 0 0 0 rgba(192,86,59,0.35);
-    }
-
-    .meta-tl { position: absolute; top: 96px; left: 56px; font: 10px/1.5 var(--mono); color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase; }
-    .meta-tl b { display: block; color: var(--ink); margin-bottom: 4px; letter-spacing: 0.12em; }
-    .issue { position: absolute; top: 96px; right: 56px; font: 9px/1.3 var(--mono); color: var(--muted); letter-spacing: 0.18em; text-align: right; text-transform: uppercase; }
-    .issue .num { font: 18px/1 var(--serif); font-style: italic; color: var(--ink); display: block; letter-spacing: 0; margin-bottom: 4px; }
-
-    .headline {
-      position: absolute;
-      bottom: 80px;
-      left: 0; right: 0;
-      text-align: center;
-      font: 38px/1.1 var(--serif);
-      letter-spacing: -0.005em;
-      animation: type-in 1.4s cubic-bezier(.2,.7,.2,1) both;
-    }
-    .headline .em { font-style: italic; color: var(--ink); }
-    .headline .accent { font-style: italic; color: var(--accent); padding-left: 4px; padding-right: 4px; }
-    .baseline { position: absolute; bottom: 56px; left: 36px; right: 36px; height: 1px; background: rgba(26,24,22,0.25); }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(192,86,59,0.45); transform: translate(-50%,-50%) scale(1); }
-      50% { box-shadow: 0 0 0 18px rgba(192,86,59,0); transform: translate(-50%,-50%) scale(1.25); }
-    }
-    @keyframes type-in {
-      from { opacity: 0; letter-spacing: 0.06em; }
-      to { opacity: 1; letter-spacing: -0.005em; }
-    }
-    @media (max-width: 900px) {
-      .meta-tl { left: 20px; }
-      .issue { right: 20px; }
-      .headline { font-size: 28px; }
-    }
-  </style>
-</head>
-<body>
-  <main data-od-id="stage">
-    <div class="chrome top">
-      <div>ANTHROPIC LABS — APR 17 · 2026</div>
-      <div class="right"><div class="rule"></div><div>HOW IT WORKS</div></div>
-    </div>
-
-    <div class="meta-tl">
-      <b>27 · CHARLOTTE × VINE</b>
-      19 · 2026
-    </div>
-    <div class="issue">
-      <span class="num">175</span>
-      LANGUAGES HAPPENING
-    </div>
-
-    <div class="stage">
-      <div class="composition" data-od-id="composition">
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
-        <div class="ring r3"></div>
-        <div class="ring r4"></div>
-
-        <div class="globe" data-od-id="globe">
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <radialGradient id="globeShade" cx="35%" cy="32%" r="78%">
-                <stop offset="0%" stop-color="#fffaf0"/>
-                <stop offset="60%" stop-color="#ece6da"/>
-                <stop offset="100%" stop-color="#cfc8b9"/>
-              </radialGradient>
-            </defs>
-            <circle cx="100" cy="100" r="92" fill="url(#globeShade)" stroke="rgba(26,24,22,0.35)" stroke-width="0.7"/>
-            <g fill="none" stroke="rgba(26,24,22,0.40)" stroke-width="0.7">
-              <ellipse cx="100" cy="100" rx="92" ry="20"/>
-              <ellipse cx="100" cy="100" rx="92" ry="48"/>
-              <ellipse cx="100" cy="100" rx="92" ry="78"/>
-              <ellipse cx="100" cy="100" rx="20" ry="92"/>
-              <ellipse cx="100" cy="100" rx="48" ry="92"/>
-              <ellipse cx="100" cy="100" rx="78" ry="92"/>
-            </g>
-            <g fill="rgba(26,24,22,0.28)" stroke="rgba(26,24,22,0.55)" stroke-width="0.6">
-              <path d="M 64 70 Q 78 58 96 64 L 110 78 Q 102 92 88 96 L 70 92 Q 60 84 64 70 Z"/>
-              <path d="M 116 70 Q 138 64 156 80 Q 152 96 138 100 Q 124 96 116 86 Z"/>
-              <path d="M 54 110 Q 72 110 84 124 Q 80 142 64 150 Q 50 138 54 110 Z"/>
-              <path d="M 102 118 Q 124 112 146 126 Q 142 144 120 152 Q 102 144 102 118 Z"/>
-              <path d="M 84 36 Q 98 32 112 38 L 108 50 Q 96 56 84 50 Z"/>
-              <path d="M 80 158 Q 96 156 110 162 L 104 174 Q 90 174 80 168 Z"/>
-            </g>
-          </svg>
-        </div>
-
-        <div class="focal-dot"></div>
-      </div>
-    </div>
-
-    <div class="ring-labels" data-od-id="ring-labels" aria-hidden="true">
-      <!-- positioned around the outer ring; co-rotates with .ring -->
-    </div>
-
-    <div class="headline" data-od-id="headline">
-      <span class="em">Reach</span> every <span class="accent">country.</span>
-    </div>
-    <div class="baseline"></div>
-
-    <div class="chrome bot">
-      <div>SIGNAL · LIVE</div>
-      <div>BROADCASTING / 0001</div>
-    </div>
-  </main>
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

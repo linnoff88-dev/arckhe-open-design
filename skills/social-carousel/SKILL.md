@@ -2,7 +2,7 @@
 name: social-carousel
 description: |
   A three-card social-media carousel laid out as 1080×1080 squares —
-  three cARCKHÉtic, on-brand panels with display headlines that connect
+  three cinematic, on-brand panels with display headlines that connect
   across the series ("onwards." → "to the next one." → "looking ahead.").
   Each card has a brand mark, a number / total, a caption, and a "loop"
   affordance. Use when the brief asks for a "carousel post", "social
@@ -28,13 +28,13 @@ od:
   design_system:
     requires: true
     sections: [color, typography, layout, components]
-  example_prompt: "Design a 3-card cARCKHÉtic social carousel — ‘onwards.’, ‘to the next one.’, ‘looking ahead.’. 1080×1080 squares, drop-into-Instagram ready."
+  example_prompt: "Design a 3-card cinematic social carousel — ‘onwards.’, ‘to the next one.’, ‘looking ahead.’. 1080×1080 squares, drop-into-Instagram ready."
 ---
 
 # Social Carousel Skill
 
 Produce a 3-panel social carousel on a single dark stage. Each panel is a
-1080×1080 cARCKHÉtic still — connected as a series, but each readable on its
+1080×1080 cinematic still — connected as a series, but each readable on its
 own.
 
 ## Workflow
@@ -47,13 +47,13 @@ own.
 3. **Stage** — full-bleed dark page. Top header strip:
    - Left: serif italic display "Three posts. One beat."
    - Just below the title: a one-line description in muted mono ("1080×1080
-     · cARCKHÉtic video loops · minimal type. Drop into Instagram, LinkedIn,
+     · cinematic video loops · minimal type. Drop into Instagram, LinkedIn,
      or X — each post stands on its own or runs as a three-part series.").
    - Right: small mono badge "SERIES · 01 → 03".
 4. **Cards** — 3 squares in a horizontal row (wraps to stack on narrow
    viewports). Each card is `aspect-ratio: 1 / 1` with rounded 12px corners
    and a subtle 1px border, plus a soft drop shadow.
-   - Background: a layered gradient that *suggests* a cARCKHÉtic photo — for
+   - Background: a layered gradient that *suggests* a cinematic photo — for
      example, panel 1 = warm dawn meadow (stacked greens with a cyan sky
      wash); panel 2 = forest dusk (warm oranges fading into deep teals);
      panel 3 = pink-mountain ridge (rosy peaks against a dim violet sky).
@@ -73,7 +73,7 @@ own.
      comfortably across most desktops and stack at < 1100px.
    - `data-od-id` on stage, each card, each headline.
 6. **Self-check**:
-   - The three headlines together form one sentence and feel cARCKHÉtic.
+   - The three headlines together form one sentence and feel cinematic.
    - Mono is used only for the wordmark index, the loop stamp, and the
      bottom captions. The headlines stay serif.
    - Each panel's color story is distinct — no two share a dominant hue.

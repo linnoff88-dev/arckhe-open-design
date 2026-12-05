@@ -158,7 +158,7 @@ As skills visualmente mais distintivas que você provavelmente vai rodar primeir
 <tr>
 <td width="50%" valign="top">
 <a href="skills/social-carousel/"><img src="docs/screenshots/skills/social-carousel.png" alt="social-carousel" /></a><br/>
-<sub><b><a href="skills/social-carousel/"><code>social-carousel</code></a></b> · <i>prototype</i><br/>Carrossel de social media 1080×1080 em três cards — painéis carckhetográficos com títulos display que se conectam ao longo da série, logo da marca, indicação de loop.</sub>
+<sub><b><a href="skills/social-carousel/"><code>social-carousel</code></a></b> · <i>prototype</i><br/>Carrossel de social media 1080×1080 em três cards — painéis cinematográficos com títulos display que se conectam ao longo da série, logo da marca, indicação de loop.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="skills/sprite-animation/"><img src="docs/screenshots/skills/sprite-animation.png" alt="sprite-animation" /></a><br/>

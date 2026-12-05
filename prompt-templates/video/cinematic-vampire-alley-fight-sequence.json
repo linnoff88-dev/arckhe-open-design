@@ -1,11 +1,11 @@
 {
-  "id": "cARCKHÉtic-vampire-alley-fight-sequence",
+  "id": "cinematic-vampire-alley-fight-sequence",
   "surface": "video",
-  "title": "CARCKHÉtic vampire alley fight sequence",
+  "title": "Cinematic vampire alley fight sequence",
   "summary": "A comprehensive action prompt for a short film scene involving dynamic camera movements and high-speed combat in a neon-lit alley.",
-  "category": "CARCKHÉtic",
+  "category": "Cinematic",
   "tags": [
-    "cARCKHÉtic",
+    "cinematic",
     "cyberpunk"
   ],
   "model": "seedance-2.0",

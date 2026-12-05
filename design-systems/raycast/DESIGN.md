@@ -154,7 +154,7 @@ Inter is used everywhere — headings, body, buttons, captions — with extensiv
 - **App showcase**: Product UI presented in centered window frames
 
 ### Whitespace Philosophy
-- **Dramatic negative space**: Sections float in vast dark void, creating cARCKHÉtic pacing between features
+- **Dramatic negative space**: Sections float in vast dark void, creating cinematic pacing between features
 - **Dense product, sparse marketing**: The product UI screenshots are information-dense, but the surrounding marketing copy uses minimal text with generous spacing
 - **Vertical rhythm**: Consistent 24px–32px gaps between elements within sections
 

@@ -1,11 +1,11 @@
 # Design System Inspired by Ferrari
 
 > Category: Automotive
-> Luxury automotive. Chiaroscuro editorial, Ferrari Red accents, cARCKHÉtic black.
+> Luxury automotive. Chiaroscuro editorial, Ferrari Red accents, cinematic black.
 
 ## 1. Visual Theme & Atmosphere
 
-Ferrari's website is a digital editorial — a curated magazine where the Prancing Horse brand is presented with the gravitas of an art institution and the precision of Italian coachwork. The page opens onto an expanse of absolute black, broken only by the iconic Prancing Horse emblem floating alone in its own atmosphere. Below, the content unfolds in dramatic alternations between inky-dark cARCKHÉtic sections and crisp white editorial panels. This chiaroscuro rhythm — darkness yielding to light, machinery yielding to human story — feels more like paging through a Ferrari yearbook than scrolling a commercial website. Every section is a curated vignette: a concept car dissolving from shadow, two F1 drivers posed with sculptural stillness, a lineup of production models arranged in a jewel-toned parade.
+Ferrari's website is a digital editorial — a curated magazine where the Prancing Horse brand is presented with the gravitas of an art institution and the precision of Italian coachwork. The page opens onto an expanse of absolute black, broken only by the iconic Prancing Horse emblem floating alone in its own atmosphere. Below, the content unfolds in dramatic alternations between inky-dark cinematic sections and crisp white editorial panels. This chiaroscuro rhythm — darkness yielding to light, machinery yielding to human story — feels more like paging through a Ferrari yearbook than scrolling a commercial website. Every section is a curated vignette: a concept car dissolving from shadow, two F1 drivers posed with sculptural stillness, a lineup of production models arranged in a jewel-toned parade.
 
 The color language is monastically restrained for a brand built on speed and emotion. Ferrari Red (`#DA291C`) appears with almost surgical sparseness — reserved for the Subscribe CTA and accent moments that need to command immediate attention. The vast majority of the interface lives in black, white, and a carefully calibrated gray scale (from `#303030` dark surfaces through `#8F8F8F` mid-tones to `#D2D2D2` light borders). Two yellows — Racing Yellow (`#FFF200`) and the deeper Modena Yellow (`#F6E500`) — exist in the token system as heritage accents for special contexts, honoring Ferrari's racing provenance. The restraint means that when red does appear, it carries the weight of the entire brand.
 
@@ -26,7 +26,7 @@ Typography relies on FerrariSans — a proprietary sans-serif family with medium
 
 ### Primary
 - **Ferrari Red** (`#DA291C`): The iconic Rosso Corsa — primary accent and CTA color. Used for the Subscribe button, key action triggers, and brand moments where maximum visual authority is needed. The single most important color in the system (--f-color-accent-100)
-- **Pure White** (`#FFFFFF`): Primary surface for editorial content panels, navigation text on dark backgrounds, and button fills. The canvas that provides breathing room between dark cARCKHÉtic sections (--f-color-ui-0)
+- **Pure White** (`#FFFFFF`): Primary surface for editorial content panels, navigation text on dark backgrounds, and button fills. The canvas that provides breathing room between dark cinematic sections (--f-color-ui-0)
 
 ### Secondary & Accent
 - **Dark Red** (`#B01E0A`): Deeper variant of Ferrari Red for hover/pressed states and high-contrast contexts — adds dimensionality to the brand color without introducing a new hue (--f-color-accent-90)
@@ -35,7 +35,7 @@ Typography relies on FerrariSans — a proprietary sans-serif family with medium
 - **Modena Yellow** (`#F6E500`): Slightly warmer and more golden than Racing Yellow — used for secondary heritage accents and category markers (--f-color-yellow)
 
 ### Surface & Background
-- **Absolute Black** (`#000000`): Hero sections, cARCKHÉtic backgrounds, and the dominant dark surface — the void that makes imagery and the Prancing Horse emblem float
+- **Absolute Black** (`#000000`): Hero sections, cinematic backgrounds, and the dominant dark surface — the void that makes imagery and the Prancing Horse emblem float
 - **Dark Surface** (`#303030`): Secondary dark surface for footer regions, newsletter sections, and layered dark panels — slightly lifted from pure black for depth differentiation (--f-color-ui-90)
 - **Light Gray Surface** (`#D2D2D2`): Subtle alternate surface for dividers and border treatments on white panels (--f-color-ui-20)
 - **Overlay Dark** (`hsla(0, 0%, 7%, 0.8)`): Semi-transparent near-black for modal overlays and image caption backgrounds (--f-color-overlay-darker)
@@ -110,7 +110,7 @@ Ferrari's buttons are minimal white rectangles with near-zero radius — the CTA
 - Default: bg transparent, text `#FFFFFF`, border 1px solid `#FFFFFF`, borderRadius 2px, padding 12px 10px
 - Hover: bg `#1EAEDB` (Teal), text `#FFFFFF`, opacity 0.9
 - Focus: same as Primary CTA focus state
-- Used for: Actions overlaid on dark imagery and cARCKHÉtic sections
+- Used for: Actions overlaid on dark imagery and cinematic sections
 
 **Text Link** — Inline navigation:
 - Default: text `#181818` (on light surfaces) or `#FFFFFF` (on dark), no border, no background
@@ -128,7 +128,7 @@ Ferrari's buttons are minimal white rectangles with near-zero radius — the CTA
 - Image treatment: full-width within card, no rounded corners on image
 - Text: FerrariSans heading (16–24px) + Body-Font caption (12–13px uppercase)
 
-**Dark CARCKHÉtic Card** (Hero/feature sections):
+**Dark Cinematic Card** (Hero/feature sections):
 - Background: `#000000` (Absolute Black)
 - Full-bleed imagery with text overlay
 - No border, no shadow — the darkness IS the container
@@ -166,7 +166,7 @@ Ferrari's buttons are minimal white rectangles with near-zero radius — the CTA
 - **No sticky nav behavior** observed — the page scrolls naturally with the header moving off-screen
 
 ### Image Treatment
-- **Hero**: Full-width editorial photography on black backgrounds — concept cars in atmospheric studio lighting, editorial portraits with cARCKHÉtic composition
+- **Hero**: Full-width editorial photography on black backgrounds — concept cars in atmospheric studio lighting, editorial portraits with cinematic composition
 - **Aspect ratios**: Mixed — landscape (16:9) for hero sections, near-square for portrait/driver imagery, wide panoramic for vehicle lineups
 - **Full-bleed vs padded**: Hero images are full-bleed edge-to-edge; editorial content images are padded within white containers
 - **Lazy loading**: Below-fold sections use progressive loading (PrimeReact framework handles this)
@@ -231,7 +231,7 @@ Ferrari's approach to elevation is nearly as flat as Tesla's, but with a differe
 
 ### Do
 - Use Ferrari Red (`#DA291C`) sparingly — only for primary CTAs and brand-critical moments. Its power comes from restraint
-- Alternate between black cARCKHÉtic sections and white editorial sections to create the signature chiaroscuro rhythm
+- Alternate between black cinematic sections and white editorial sections to create the signature chiaroscuro rhythm
 - Use FerrariSans at weight 500 as the default heading voice — it's the typographic equivalent of the engine note
 - Apply Body-Font in uppercase with 1px letter-spacing for all labels, category tags, and structural annotations
 - Keep border-radius at 2px for all interactive elements — razor precision, not rounded friendliness
@@ -263,7 +263,7 @@ Ferrari's approach to elevation is nearly as flat as Tesla's, but with a differe
 | Tablet Small | 601–768px | 2-column editorial grid begins, hero images maintain full-width, footer switches to 2-column |
 | Tablet | 769–960px | Full 2-column layout, carousel shows 3 vehicles, padding increases to 20px |
 | Desktop | 961–1280px | Full navigation, 2-column editorial with larger imagery, vehicle lineup shows 5 models |
-| Large Desktop | 1281–1920px | Maximum content width, generous whitespace, hero photography at full cARCKHÉtic scale |
+| Large Desktop | 1281–1920px | Maximum content width, generous whitespace, hero photography at full cinematic scale |
 
 ### Touch Targets
 - Primary CTA buttons: minimum 44px height with 12px vertical padding (meets WCAG AAA 44×44px target)
@@ -280,7 +280,7 @@ Ferrari's approach to elevation is nearly as flat as Tesla's, but with a differe
 - **Spacing reduction**: Section padding reduces from 40–80px (desktop) to 20–40px (mobile), maintaining proportional breathing room
 
 ### Image Behavior
-- Hero images: full-bleed at all breakpoints, using `object-fit: cover` to maintain cARCKHÉtic composition
+- Hero images: full-bleed at all breakpoints, using `object-fit: cover` to maintain cinematic composition
 - Editorial images: responsive within their containers, maintaining aspect ratio
 - Vehicle lineup: thumbnail size scales but maintains consistent car-to-frame proportions
 - Art direction: mobile crops may tighten on vehicle subjects, reducing environmental context
@@ -305,7 +305,7 @@ Ferrari's approach to elevation is nearly as flat as Tesla's, but with a differe
 - "Design a Subscribe section on Dark Surface (#303030) with a left-aligned headline in white FerrariSans (24px/500), a subtitle in Mid Gray (#8F8F8F, 13px), an email input with transparent background and 1px #CCCCCC border, and a Ferrari Red (#DA291C) Subscribe button with white text, 2px border-radius, and 12px 10px padding"
 - "Build an editorial card on white background with a full-width image (16:9 ratio) above, a FerrariSans heading (16px/700, Near Black #181818) below, and a Body-Font uppercase label (11px, 1px letter-spacing, Mid Gray #8F8F8F) as the category tag — no border, no shadow, no border-radius"
 - "Create a vehicle lineup carousel showing 5 car thumbnails in a horizontal scroll on white background, with left/right arrow navigation, dot indicators below, and a FerrariSans model name (16px/500) beneath each vehicle"
-- "Design a dark cARCKHÉtic section with full-bleed studio photography of a concept car on Absolute Black, a white FerrariSans headline (26px/500) positioned in the lower-left with generous padding (40px), and a Ghost Button (transparent bg, 1px white border, white text, 2px radius) as the CTA"
+- "Design a dark cinematic section with full-bleed studio photography of a concept car on Absolute Black, a white FerrariSans headline (26px/500) positioned in the lower-left with generous padding (40px), and a Ghost Button (transparent bg, 1px white border, white text, 2px radius) as the CTA"
 
 ### Iteration Guide
 When refining existing screens generated with this design system:

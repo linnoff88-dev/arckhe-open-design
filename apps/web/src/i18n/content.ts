@@ -122,7 +122,7 @@ const DE_SKILL_COPY: Record<string, { description?: string; examplePrompt?: stri
   },
   'social-carousel': {
     examplePrompt:
-      'Entwerfen Sie ein 3-Karten-CARCKHÉtic-Social-Carousel — ‚onwards.‘, ‚to the next one.‘, ‚looking ahead.‘. 1080×1080 Squares, direkt bereit für Instagram.',
+      'Entwerfen Sie ein 3-Karten-Cinematic-Social-Carousel — ‚onwards.‘, ‚to the next one.‘, ‚looking ahead.‘. 1080×1080 Squares, direkt bereit für Instagram.',
   },
   'sprite-animation': {
     examplePrompt:
@@ -328,7 +328,7 @@ const DE_PROMPT_TEMPLATE_CATEGORIES: Record<string, string> = {
   General: 'Allgemein',
   Advertising: 'Werbung',
   'Motion Graphics': 'Motion Graphics',
-  CARCKHÉtic: 'Filmisch',
+  Cinematic: 'Filmisch',
   'VFX / Fantasy': 'VFX / Fantasy',
   Anime: 'Anime',
   'Social / Meme': 'Social / Meme',
@@ -338,8 +338,8 @@ const DE_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   '3d-render': '3D-Render',
   action: 'Action',
   anime: 'Anime',
-  cARCKHÉtic: 'Filmisch',
-  'cARCKHÉtic-romance': 'Filmische Romanze',
+  cinematic: 'Filmisch',
+  'cinematic-romance': 'Filmische Romanze',
   cyberpunk: 'Cyberpunk',
   fantasy: 'Fantasy',
   food: 'Food',
@@ -375,7 +375,7 @@ const DE_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplateSummary
     summary:
       'Kombiniert die einfache, warme Ästhetik von Irasutoya-Illustrationen mit der hohen Informationsdichte japanischer Behörden-Slides.',
   },
-  'profile-avatar-anime-girl-to-cARCKHÉtic-photo': {
+  'profile-avatar-anime-girl-to-cinematic-photo': {
     title: 'Profil / Avatar - Anime-Girl zu filmischem Foto',
     summary:
       'Verwandelt eine Charakterreferenz-Illustration in ein realistisches, warm getöntes Vintage-Interieur-Porträt und bewahrt Outfit, Pose und Katze.',
@@ -385,7 +385,7 @@ const DE_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplateSummary
     summary:
       'Strukturierter JSON-Prompt für eine 4-Foto-Collage eines lässigen Fashion-Shootings mit detaillierten Parametern für Person und Licht.',
   },
-  'profile-avatar-cARCKHÉtic-south-asian-male-portrait-with-vultures': {
+  'profile-avatar-cinematic-south-asian-male-portrait-with-vultures': {
     title: 'Profil / Avatar - Filmisches südasiatisches Männerporträt mit Geiern',
     summary:
       'Detailliertes filmisches Porträt eines jungen südasiatischen Mannes in einer düsteren Dark-Fantasy-Szene, umgeben von Geiern und Raben.',
@@ -480,7 +480,7 @@ const DE_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplateSummary
     summary:
       'Erzeugt ein weiches pastelliges Anime-Fashion-Announcement-Poster mit verschwommenem Gesicht in einem Pokémon-Store.',
   },
-  'social-media-post-cARCKHÉtic-elevator-scene': {
+  'social-media-post-cinematic-elevator-scene': {
     title: 'Social-Media-Post - Filmische Aufzugsszene',
     summary:
       'Prompt für eine düstere, filmische Szene einer Frau in einem metallischen Aufzug mit realistischem Licht und Reflexionen.',
@@ -565,52 +565,52 @@ const DE_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplateSummary
     summary:
       'Komplexer mehrstufiger Motion-Graphics-Prompt zur Vorstellung eines Character-Teams mit UI-Overlays und Übergängen.',
   },
-  'cARCKHÉtic-birthday-celebration-sequence': {
+  'cinematic-birthday-celebration-sequence': {
     title: 'Filmische Geburtstagsfeier-Sequenz',
     summary:
       'Hochdetaillierter Multi-Shot-Video-Prompt für eine Geburtstagssequenz mit Fokus auf Charakterkonsistenz und emotionalem Storytelling.',
   },
-  'cARCKHÉtic-dragon-interaction-flight': {
+  'cinematic-dragon-interaction-flight': {
     title: 'Filmische Dracheninteraktion und Flug',
     summary:
       'Detaillierter Storyboard-Prompt für ein Video mit emotionaler Interaktion zwischen einer Frau und einem Drachen, gefolgt von einem filmischen Flug.',
   },
-  'cARCKHÉtic-east-asian-woman-hand-dance': {
+  'cinematic-east-asian-woman-hand-dance': {
     title: 'Filmischer Handtanz einer ostasiatischen Frau',
     summary:
       'Hochdetaillierter filmischer Multi-Shot-Video-Prompt für einen stilisierten Handtanz mit time-coded Kamera- und Handlungsanweisungen.',
   },
-  'cARCKHÉtic-emotional-face-close-up': {
+  'cinematic-emotional-face-close-up': {
     title: 'Filmisches emotionales Face-Close-up',
     summary:
       'Hochdetaillierter technischer Seedance-2.0-Prompt mit Fokus auf realistische Hauttexturen und komplexe emotionale Gesichtstransitionen.',
   },
-  'cARCKHÉtic-marine-biologist-exploration': {
+  'cinematic-marine-biologist-exploration': {
     title: 'Filmische Erkundung einer Meeresbiologin',
     summary:
       'Detaillierter filmischer Video-Prompt für eine Unterwasserszene, in der eine Meeresbiologin ein altes Schiffswrack in einem Korallenriff entdeckt.',
   },
-  'cARCKHÉtic-music-podcast-and-guitar-technique': {
+  'cinematic-music-podcast-and-guitar-technique': {
     title: 'Filmischer Musik-Podcast und Gitarrentechnik',
     summary:
       'Fortgeschrittener filmischer Prompt für ein 4K-Musikpodcast-Video mit Fokus auf Gitarrentechnik, Pinch Harmonics und Studioästhetik.',
   },
-  'cARCKHÉtic-route-navigation-guide': {
+  'cinematic-route-navigation-guide': {
     title: 'Filmischer Routen-Navigationsguide',
     summary:
       'Strukturierter Multi-Scene-Prompt für Seedance, um ein konsistentes Walking-Navigation-Video mit wiederkehrendem Tour-Guide zu erstellen.',
   },
-  'cARCKHÉtic-street-racing-sequence-for-seedance-2': {
+  'cinematic-street-racing-sequence-for-seedance-2': {
     title: 'Filmische Street-Racing-Sequenz für Seedance 2',
     summary:
       'Detaillierter Multi-Shot-Prompt für eine nächtliche Street-Racing-Sequenz mit intensivem Fahrerfokus, dynamischer Kameraarbeit und explosiver Beschleunigung.',
   },
-  'cARCKHÉtic-vampire-alley-fight-sequence': {
+  'cinematic-vampire-alley-fight-sequence': {
     title: 'Filmische Vampir-Kampfszene in einer Gasse',
     summary:
       'Umfassender Action-Prompt für eine Kurzfilmszene mit dynamischer Kamera und Hochgeschwindigkeitskampf in einer neonbeleuchteten Gasse.',
   },
-  'crimson-horizon-sci-fi-cARCKHÉtic-sequence': {
+  'crimson-horizon-sci-fi-cinematic-sequence': {
     title: 'Crimson Horizon Sci-Fi-Filmsequenz',
     summary:
       'Umfassende 9-Shot-Filmsequenz für einen Sci-Fi-Film namens „Crimson Horizon“, vom Raketenstart bis zur unheimlichen Alien-Begegnung auf dem Mars.',
@@ -640,7 +640,7 @@ const DE_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplateSummary
     summary:
       'Hochdetaillierter 15-Sekunden-Prompt für eine Live-Action-Adaption eines Anime-Duells mit blauen Wasser- und goldenen Blitzeffekten.',
   },
-  'luxury-supercar-cARCKHÉtic-narrative': {
+  'luxury-supercar-cinematic-narrative': {
     title: 'Filmische Luxus-Supercar-Erzählung',
     summary:
       'Hochdetaillierter filmischer Multi-Shot-Prompt für Seedance 2.0 mit stilvollem Mann, Dobermännern und Vintage-Supercar in nebliger Bergszene.',
@@ -665,7 +665,7 @@ const DE_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplateSummary
     summary:
       'Komplexer mehrteiliger Video-Prompt, der die 80er-/90er-Hongkong-Wuxia-Filmästhetik mit einer Verwandlung von Katze zu Mensch nachbildet.',
   },
-  'seedance-2-0-15-second-cARCKHÉtic-japanese-romance-short-film': {
+  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
     title: 'Seedance 2.0: 15-Sekunden-filmischer japanischer Romance-Kurzfilm',
     summary:
       'Hochdetaillierter 15-Sekunden-Multi-Scene-Prompt für einen filmischen, ultrarealistischen japanischen High-School-Romance-Kurzfilm.',

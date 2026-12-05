@@ -130,7 +130,7 @@ Renault's buttons are sharp-edged rectangles with zero border-radius — the ind
 - Border-radius: 0px — sharp rectangular containers
 - No shadow, no visible border
 
-**PromoCard (Dark / `is-alternative-mode`)** — CARCKHÉtic card:
+**PromoCard (Dark / `is-alternative-mode`)** — Cinematic card:
 - Background: `#000000` (Absolute Black)
 - Same gradient overlay treatment
 - Heading: white NouvelR text
@@ -192,7 +192,7 @@ Renault's buttons are sharp-edged rectangles with zero border-radius — the ind
 - **Footer**: Multi-column layout on white background
 
 ### Whitespace Philosophy
-Renault uses whitespace moderately — more generously than Ferrari but less extremely than Tesla. The card-based layout means content is organized into defined containers rather than floating in void. The visual breathing room comes primarily from the large card formats and the full-bleed hero carousel, which gives each vehicle its own cARCKHÉtic moment. Between sections, spacing is consistent (32–40px) creating a rhythmic scroll experience. The alternation between light and dark sections also creates perceived whitespace — the mode switch itself acts as a visual separator.
+Renault uses whitespace moderately — more generously than Ferrari but less extremely than Tesla. The card-based layout means content is organized into defined containers rather than floating in void. The visual breathing room comes primarily from the large card formats and the full-bleed hero carousel, which gives each vehicle its own cinematic moment. Between sections, spacing is consistent (32–40px) creating a rhythmic scroll experience. The alternation between light and dark sections also creates perceived whitespace — the mode switch itself acts as a visual separator.
 
 ### Border Radius Scale
 | Value | Context |
@@ -261,7 +261,7 @@ Renault uses a richer shadow system than Ferrari or Tesla — seven distinct sha
 | Tablet | 769–896px | Full 2-column layout, vehicle range shows 2–3 cards |
 | Desktop Small | 897–1024px | Navigation fully expanded, hero at 56px, 2-up card grid |
 | Desktop | 1025–1280px | Full layout, 3-up card grid, generous whitespace |
-| Large Desktop | 1281–1440px | Maximum content width, centered container, hero at full cARCKHÉtic scale |
+| Large Desktop | 1281–1440px | Maximum content width, centered container, hero at full cinematic scale |
 
 ### Touch Targets
 - All buttons: minimum 46×46px (`minWidth: 46px, minHeight: 46px`) — exceeds WCAG AAA 44×44px requirement

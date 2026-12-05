@@ -1,190 +1,35 @@
-<!doctype html>
-<html lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title><!-- SLOT: deck title --></title>
-  <style>
-    /* ===========================================================
-       Deck framework — DO NOT EDIT the rules in this <style> block.
-       Edit only inside the second <style> block below (per-deck
-       styles) and inside <section class="slide"> bodies.
-
-       Centering uses the bulletproof pattern:
-         position: absolute; top: 50%; left: 50%;
-         transform: translate(-50%, -50%) scale(--deck-scale);
-       JS only updates the CSS variable. No grid, no flex
-       centering, no transform-origin tricks. This works inside
-       the OD viewer's nested transform wrapper at any zoom.
-       =========================================================== */
-    :root {
-      /* SLOT: theme tokens — the only top-level CSS the agent edits.
-         Add or override --bg / --fg / --accent / --shell / etc. here. */
-      --bg: #ffffff;
-      --fg: #1c1b1a;
-      --muted: #6b6964;
-      --accent: #c96442;
-      --shell: #08090d;
-      --deck-scale: 1;
+<!doctype html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--shell);
-      color: var(--fg);
-      font: 18px/1.5 -apple-system, system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    .deck-stage {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 1920px;
-      height: 1080px;
-      background: var(--bg);
-      transform: translate(-50%, -50%) scale(var(--deck-scale, 1));
-      transform-origin: center;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-    }
-    .slide {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .slide.active { display: flex; }
-
-    /* Chrome — counter + prev/next live outside the scaled stage so
-       they stay legible at any viewport size. Do not move them inside
-       .deck-stage. */
-    .deck-counter {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(10, 14, 26, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 6px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.18em;
-      z-index: 1000;
-    }
-    .deck-counter button {
-      width: 36px; height: 36px;
-      background: transparent;
-      color: #fff;
-      border: 0;
-      border-radius: 50%;
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.15s;
-    }
-    .deck-counter button:hover { background: rgba(255, 255, 255, 0.12); }
-    .deck-counter button[disabled] { opacity: 0.3; cursor: default; }
-    .deck-counter .deck-count {
-      padding: 0 14px;
-      letter-spacing: 0.22em;
-    }
-    .deck-counter .deck-count .total { color: rgba(255, 255, 255, 0.5); }
-    .deck-hint {
-      position: fixed;
-      bottom: 26px;
-      right: 28px;
-      color: rgba(255, 255, 255, 0.4);
-      font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      z-index: 999;
-      pointer-events: none;
-    }
-
-    /* Print / PDF stitching — every slide stacks top-to-bottom, one per
-       page. The viewer's "Share → PDF" relies on this; do not remove. */
-    @media print {
-      @page { size: 1920px 1080px; margin: 0; }
-      html, body {
-        width: 1920px !important;
-        height: auto !important;
-        overflow: visible !important;
-        background: #fff !important;
-      }
-      .deck-stage {
-        position: static !important;
-        top: auto !important;
-        left: auto !important;
-        transform: none !important;
-        box-shadow: none !important;
-        width: 1920px !important;
-        height: auto !important;
-        overflow: visible !important;
-      }
-      .slide {
-        display: flex !important;
-        position: relative !important;
-        inset: auto !important;
-        width: 1920px !important;
-        height: 1080px !important;
-        page-break-after: always;
-        break-after: page;
-      }
-      .slide:last-child { page-break-after: auto; break-after: auto; }
-      .deck-counter, .deck-hint { display: none !important; }
-    }
-  </style>
-  <style>
-    /* SLOT: per-deck styles — typography, layout helpers, slide variants.
-       Add classes used by slide content below, e.g. .title, .big-stat,
-       .grid-3, .quote-mark. Do NOT redefine .deck-stage, .slide,
-       .deck-counter, .deck-hint, or anything inside @media print. */
-  </style>
-</head>
-<body>
-  <div class="deck-stage" id="deck-stage">
-
-    <!-- SLOT: slides — one <section class="slide"> per slide. The first
-         slide MUST have class="slide active"; the rest just "slide". The
-         framework auto-counts them and toggles .active as the user
-         navigates. -->
-
-    <section class="slide active" data-screen-label="01 Title">
-      <!-- SLOT: slide 1 content -->
-    </section>
-
-    <section class="slide" data-screen-label="02">
-      <!-- SLOT: slide 2 content -->
-    </section>
-
-    <!-- ... add as many <section class="slide"> blocks as the brief asks
-         for. The first one is .active; the rest are not. -->
-
-  </div>
-
-  <!-- Framework chrome — DO NOT EDIT below this line. -->
-  <nav class="deck-counter" role="navigation" aria-label="Deck navigation">
-    <button type="button" id="deck-prev" aria-label="Previous slide">‹</button>
-    <span class="deck-count"><span id="deck-cur">01</span> <span class="total">/ <span id="deck-total">01</span></span></span>
-    <button type="button" id="deck-next" aria-label="Next slide">›</button>
-  </nav>
-  <div class="deck-hint">← / → · space</div>
-
-  <script>
-    (function () {
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title></title> <style>:root{--bg:#ffffff;--fg:#1c1b1a;--muted:#6b6964;--accent:#c96442;--shell:#08090d;--deck-scale:1}*{box-sizing:border-box;margin:0;padding:0}body,html{width:100%;height:100%;overflow:hidden;background:var(--shell);color:var(--fg);font:18px/1.5 -apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.deck-stage{position:absolute;top:50%;left:50%;width:1920px;height:1080px;background:var(--bg);transform:translate(-50%,-50%) scale(var(--deck-scale,1));transform-origin:center;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}.slide{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}.slide.active{display:flex}.deck-counter{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;background:rgba(10,14,26,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.08);color:#fff;font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;z-index:1000}.deck-counter button{width:36px;height:36px;background:0 0;color:#fff;border:0;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s}.deck-counter button:hover{background:rgba(255,255,255,.12)}.deck-counter button[disabled]{opacity:.3;cursor:default}.deck-counter .deck-count{padding:0 14px;letter-spacing:.22em}.deck-counter .deck-count .total{color:rgba(255,255,255,.5)}.deck-hint{position:fixed;bottom:26px;right:28px;color:rgba(255,255,255,.4);font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;z-index:999;pointer-events:none}@media print{@page{size:1920px 1080px;margin:0}body,html{width:1920px!important;height:auto!important;overflow:visible!important;background:#fff!important}.deck-stage{position:static!important;top:auto!important;left:auto!important;transform:none!important;box-shadow:none!important;width:1920px!important;height:auto!important;overflow:visible!important}.slide{display:flex!important;position:relative!important;inset:auto!important;width:1920px!important;height:1080px!important;page-break-after:always;break-after:page}.slide:last-child{page-break-after:auto;break-after:auto}.deck-counter,.deck-hint{display:none!important}}</style> <style>/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="deck-stage" id="deck-stage"> <section class="slide active" data-screen-label="01 Title"> </section> <section class="slide" data-screen-label="02"> </section> </div> <nav class="deck-counter" role="navigation" aria-label="Deck navigation"> <button type="button" id="deck-prev" aria-label="Previous slide">‹</button> <span class="deck-count"><span id="deck-cur">01</span> <span class="total">/ <span id="deck-total">01</span></span></span> <button type="button" id="deck-next" aria-label="Next slide">›</button> </nav> <div class="deck-hint">← / → · space</div> <script> (function () {
       var root = document.documentElement;
       var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
       var prev = document.getElementById('deck-prev');
@@ -263,7 +108,45 @@
       fit();
       paint();
       focusDeck();
-    })();
-  </script>
-</body>
-</html>
+    })(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

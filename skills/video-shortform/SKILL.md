@@ -26,7 +26,7 @@ od:
   example_prompt: |
     5-second product reveal — ceramic coffee mug rotating on a soft
     paper backdrop, warm side-light from camera-left, micro dust motes
-    drifting through the beam. CARCKHÉtic, 16:9, slow drift on the camera.
+    drifting through the beam. Cinematic, 16:9, slow drift on the camera.
 ---
 
 # Video Shortform Skill
@@ -37,7 +37,7 @@ narratives. Plan one shot per call.
 
 Special case: `hyperframes-html` is **not** a photoreal text-to-video
 model. It's a local HTML-to-MP4 renderer. For that model, do not roleplay
-cARCKHÉtography or "real-world" camera physics. Treat the brief as a motion
+cinematography or "real-world" camera physics. Treat the brief as a motion
 design card / title-frame / product interstitial, ask at most one
 clarifying question, then dispatch immediately.
 
@@ -80,7 +80,7 @@ generation prompt and dispatch immediately.
 ### Step 2 — Compose the prompt
 
 Use the format the upstream model prefers (Seedance: motion + camera +
-mood; Kling: subject + camera + style; Veo: subject + cARCKHÉtography +
+mood; Kling: subject + camera + style; Veo: subject + cinematography +
 sound). Bind the project's `videoAspect` and `videoLength` directly to
 the API parameters; never put them in prose.
 
