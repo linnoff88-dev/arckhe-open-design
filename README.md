@@ -43,7 +43,7 @@ Isso não é "IA tentando desenhar algo". É uma IA que foi treinada, pela stack
 
 OD se apoia em quatro ombros open-source:
 
-- [**`alchaincyf/huashu-design`**](https://github.com/alchaincyf/huashu-design) — a bússola da filosofia de design. Workflow Junior-Designer, o protocolo de 5 passos para ativos de marca, o checklist anti-AI-slop, a auto-crítica de 5 dimensões, e a ideia "5 escolas × 20 filosofias de design" por trás do nosso seletor de direções — tudo destilado em [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/).
+- [**`alchaincyf/huashu-design`**](https://github.com/alchaincyf/huashu-design) — a bússola da filosofia de design. Workflow Junior-Designer, o protocolo de 5 passos para ativos de marca, o checklist anti-AI-slop, a auto-crítica de 5 dimensões, e a ideia "5 escolas × 20 filosofias de design" por trás do nosso seletor de direções — tudo destilado em [`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/).
 - [**`op7418/guizang-ppt-skill`**](https://github.com/op7418/guizang-ppt-skill) — o modo deck. Empacotado verbatim em [`skills/guizang-ppt/`](skills/guizang-ppt/) com a LICENSE original preservada; layouts estilo revista, hero WebGL, checklists P0/P1/P2.
 - [**`OpenCoworkAI/open-codesign`**](https://github.com/OpenCoworkAI/open-codesign) — a estrela-guia de UX e nosso par mais próximo. A primeira alternativa open-source ao Claude Design. Pegamos emprestado seu loop de streaming-artifact, seu padrão de preview em iframe sandboxed (React 18 + Babel vendorizado), seu painel de agente ao vivo (todos + chamadas de ferramenta + geração interrompível), e sua lista de exportação em cinco formatos (HTML / PDF / PPTX / ZIP / Markdown). Divergimos deliberadamente no formato — eles são um app desktop Electron empacotando [`pi-ai`][piai]; nós somos um web app + daemon local que delega para sua CLI existente.
 - [**`multica-ai/multica`**](https://github.com/multica-ai/multica) — a arquitetura daemon-and-runtime. Detecção de agentes via PATH-scan, o daemon local como o único processo privilegiado, a visão de mundo agente-como-companheiro-de-equipe.
@@ -56,7 +56,7 @@ OD se apoia em quatro ombros open-source:
 | **Fallback BYOK** | Proxy compatível com OpenAI em `/api/proxy/stream` — cole `baseUrl` + `apiKey` + `model` e qualquer fornecedor (Anthropic-via-OpenAI, DeepSeek, Groq, MiMo, OpenRouter, seu vLLM auto-hospedado, ou qualquer outro provedor compatível com OpenAI) torna-se o motor. IPs internos/SSRF bloqueados na borda do daemon. |
 | **Design systems integrados** | **129** — 2 starters escritos à mão + 70 sistemas de produtos (Linear, Stripe, Vercel, Airbnb, Tesla, Notion, Anthropic, Apple, Cursor, Supabase, Figma, Xiaohongshu, …) de [`awesome-design-md`][acd2], mais 57 design skills de [`awesome-design-skills`][ads] adicionadas diretamente em `design-systems/` |
 | **Skills integradas** | **31** — 27 no modo `prototype` (web-prototype, saas-landing, dashboard, mobile-app, gamified-app, social-carousel, magazine-poster, dating-web, sprite-animation, motion-frames, critique, tweaks, wireframe-sketch, pm-spec, eng-runbook, finance-report, hr-onboarding, invoice, kanban-board, team-okrs, …) + 4 no modo `deck` (`guizang-ppt` · `simple-deck` · `replit-deck` · `weekly-update`). Agrupadas no seletor por `scenario`: design / marketing / operation / engineering / product / finance / hr / sale / personal. |
-| **Direções visuais** | 5 escolas curadas (Editorial Monocle · Modern Minimal · Warm Soft · Tech Utility · Brutalist Experimental) — cada uma traz uma paleta OKLch determinística + font stack ([`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/)) |
+| **Direções visuais** | 5 escolas curadas (Editorial Monocle · Modern Minimal · Warm Soft · Tech Utility · Brutalist Experimental) — cada uma traz uma paleta OKLch determinística + font stack ([`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/)) |
 | **Frames de dispositivo** | iPhone 15 Pro · Pixel · iPad Pro · MacBook · Browser Chrome — pixel-accurate, compartilhados entre skills em [`assets/frames/`](assets/frames/) |
 | **Runtime do agente** | O daemon local faz spawn da CLI na pasta do seu projeto — o agente recebe `Read`, `Write`, `Bash`, `WebFetch` reais contra um ambiente real em disco, com fallbacks para `ENAMETOOLONG` no Windows (stdin / arquivo de prompt) em todo adapter |
 | **Importações** | Solte um ZIP de exportação do [Claude Design][cd] no diálogo de boas-vindas — `POST /api/import/claude-design` o decompõe em um projeto real para que seu agente continue editando de onde a Anthropic parou |
@@ -253,7 +253,7 @@ DISCOVERY directives  (formulário do turn-1, branch de marca do turn-2, TodoWri
   + (deck kind, sem seed de skill) DECK_FRAMEWORK_DIRECTIVE   (nav / counter / scroll / print)
 ```
 
-Cada camada é componível. Cada camada é um arquivo que você pode editar. Leia [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/) e [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/) para ver o contrato real.
+Cada camada é componível. Cada camada é um arquivo que você pode editar. Leia [`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/) e [`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/) para ver o contrato real.
 
 ## Arquitetura
 
@@ -559,7 +559,7 @@ Quando o usuário não tem brand spec, o agente emite um segundo formulário com
 | Brutalist | Cru, tipo oversized, sem sombras, accents ásperos | Bloomberg Businessweek · Achtung |
 | Soft warm | Generoso, baixo contraste, neutros pêssego | Notion marketing · Apple Health |
 
-Spec completa → [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/).
+Spec completa → [`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/).
 
 ## Além do chat — o que mais vem incluído
 
@@ -576,7 +576,7 @@ O loop de chat / artefato pega o destaque, mas várias capacidades menos visíve
 
 ## Maquinário anti-AI-slop
 
-Todo o maquinário abaixo é o playbook de [`huashu-design`](https://github.com/alchaincyf/huashu-design), portado para a stack de prompts do OD e tornado aplicável por skill via o pre-flight de side files. Leia [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/) para o fraseado vivo:
+Todo o maquinário abaixo é o playbook de [`huashu-design`](https://github.com/alchaincyf/huashu-design), portado para a stack de prompts do OD e tornado aplicável por skill via o pre-flight de side files. Leia [`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/) para o fraseado vivo:
 
 - **Formulário de perguntas primeiro.** O turn 1 é apenas `<question-form>` — sem thinking, sem ferramentas, sem narração. O usuário escolhe defaults na velocidade do radio.
 - **Extração de brand-spec.** Quando o usuário anexa um screenshot ou URL, o agente roda um protocolo de cinco passos (localizar · baixar · grep hex · codificar `brand-spec.md` · vocalizar) antes de escrever CSS. **Nunca adivinha cores de marca da memória.**
@@ -646,7 +646,7 @@ Todo projeto externo do qual este repo toma emprestado. Cada link vai para a fon
 | Projeto | Papel aqui |
 |---|---|
 | [`Claude Design`][cd] | O produto de código fechado para o qual este repo é a alternativa open-source. |
-| [**`alchaincyf/huashu-design`**](https://github.com/alchaincyf/huashu-design) | O núcleo da filosofia de design. Workflow Junior-Designer, o protocolo de 5 passos para ativos de marca, checklist anti-AI-slop, auto-crítica de 5 dimensões e a biblioteca "5 escolas × 20 filosofias de design" por trás do nosso seletor de direções — tudo destilado em [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/) e [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/). |
+| [**`alchaincyf/huashu-design`**](https://github.com/alchaincyf/huashu-design) | O núcleo da filosofia de design. Workflow Junior-Designer, o protocolo de 5 passos para ativos de marca, checklist anti-AI-slop, auto-crítica de 5 dimensões e a biblioteca "5 escolas × 20 filosofias de design" por trás do nosso seletor de direções — tudo destilado em [`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/) e [`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/). |
 | [**`op7418/guizang-ppt-skill`**][guizang] | Skill magazine-web-PPT empacotada verbatim em [`skills/guizang-ppt/`](skills/guizang-ppt/) com a LICENSE original preservada. Default para modo deck. Cultura de checklist P0/P1/P2 emprestada para toda outra skill. |
 | [**`multica-ai/multica`**](https://github.com/multica-ai/multica) | A arquitetura daemon + adapter. Detecção de agentes via PATH-scan, daemon local como o único processo privilegiado, visão de mundo agente-como-companheiro-de-equipe. Adotamos o modelo; não vendorizamos o código. |
 | [**`OpenCoworkAI/open-codesign`**][ocod] | A primeira alternativa open-source ao Claude Design e nosso par mais próximo. Padrões de UX adotados: loop de streaming-artifact, preview iframe sandboxed (React 18 + Babel vendorizados), painel de agente ao vivo (todos + chamadas de tool + interrompível), lista de export em cinco formatos (HTML/PDF/PPTX/ZIP/Markdown), hub de storage local-first, taste-injection via `SKILL.md`. Padrões de UX no nosso roadmap: edições cirúrgicas em modo comentário, painel de tweaks emitidos pela IA. **Deliberadamente não vendorizamos [`pi-ai`][piai]** — open-codesign o empacota como o runtime do agente; nós delegamos para qualquer CLI que o usuário já tenha. |
@@ -714,7 +714,7 @@ Se você enviou seu primeiro PR — bem-vindo. A label [`good-first-issue`](http
   <img alt="Open Design — métricas do repositório" src="docs/assets/github-metrics.svg" />
 </picture>
 
-O SVG acima é regenerado diariamente por [`https://linnoff88-dev.github.io/arckhe-open-design/`](https://linnoff88-dev.github.io/arckhe-open-design/) usando [`lowlighter/metrics`](https://github.com/lowlighter/metrics). Acione um refresh manual da aba **Actions** se quiser mais cedo; para plugins mais ricos (tráfego, follow-up time), adicione um secret de repositório `METRICS_TOKEN` com um PAT fine-grained.
+O SVG acima é regenerado diariamente por [`https://linnoff88-dev.github.io/arckhe-open-design/](https://linnoff88-dev.github.io/arckhe-open-design/) usando [`lowlighter/metrics`](https://github.com/lowlighter/metrics). Acione um refresh manual da aba **Actions** se quiser mais cedo; para plugins mais ricos (tráfego, follow-up time), adicione um secret de repositório `METRICS_TOKEN` com um PAT fine-grained.
 
 ## Histórico de Stars
 
