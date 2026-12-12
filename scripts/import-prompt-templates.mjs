@@ -269,7 +269,7 @@ function inferCategory(title, surface) {
     if (/ui|app|web design|mockup|landing/.test(lower)) return 'App / Web Design';
     if (/product|exploded|merch|packaging/.test(lower)) return 'Product Marketing';
     if (/anime|manga/.test(lower)) return 'Anime / Manga';
-    if (/cARCKHÉtic|film/.test(lower)) return 'CARCKHÉtic';
+    if (/cinematic|film/.test(lower)) return 'CINEMAtic';
     if (/3d|render|isometric/.test(lower)) return '3D Render';
     if (/sketch|line art|pencil/.test(lower)) return 'Sketch / Line Art';
     if (/pixel/.test(lower)) return 'Pixel Art';
@@ -279,7 +279,7 @@ function inferCategory(title, surface) {
     return 'Illustration';
   }
   // video
-  if (/cARCKHÉtic|film|movie|noir/.test(lower)) return 'CARCKHÉtic';
+  if (/cinematic|film|movie|noir/.test(lower)) return 'CINEMAtic';
   if (/anime|manga/.test(lower)) return 'Anime';
   if (/ad|advert|commercial|brand/.test(lower)) return 'Advertising';
   if (/ugc|tutorial|vlog/.test(lower)) return 'UGC / Vlog';
@@ -297,7 +297,7 @@ function inferTags(title, prompt, surface) {
   const checks = [
     ['portrait', /portrait|selfie|headshot/],
     ['anime', /anime|manga/],
-    ['cARCKHÉtic', /cARCKHÉtic|filmic|grain|8k/],
+    ['cinematic', /cinematic|filmic|grain|8k/],
     ['cyberpunk', /cyberpunk|neon/],
     ['fantasy', /fantasy|mage|elf|dragon/],
     ['3d-render', /3d render|unreal engine|render/],
@@ -305,7 +305,7 @@ function inferTags(title, prompt, surface) {
     ['typography', /typography|kerning|font|lettering/],
     ['product', /product|packaging|exploded/],
     ['ugc', /ugc|vlog|selfie cam/],
-    ['cARCKHÉtic-romance', /romance|pure love|romantic/],
+    ['cinematic-romance', /romance|pure love|romantic/],
     ['action', /chase|action|combat|race/],
     ['food', /food|coffee|kitchen/],
     ['nature', /forest|river|mountain|landscape/],
