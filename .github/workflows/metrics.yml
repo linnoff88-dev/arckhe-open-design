@@ -17,16 +17,19 @@ jobs:
       - name: Generate GitHub repository metrics
         uses: lowlighter/metrics@latest
         with:
-          # Output path; the action opens/updates a PR when this file changes.
-          # Requires manual review to merge. If metrics unchanged, no PR is created.
+          # Output path; com o GITHUB_TOKEN (sem METRICS_TOKEN) o SVG e' commitado
+          # direto na branch (output_action: commit). GITHUB_TOKEN nao' e' permitido
+          # abrir PR neste repo ("GitHub Actions is not permitted to create pull
+          # requests"), entao' pull-request aqui falharia; commit direto funciona
+          # com permissions contents:write.
           filename: docs/assets/github-metrics.svg
 
-          # Auth: METRICS_TOKEN must be a fine-grained PAT or GitHub App token that
-          # can create pull requests in this repository. GITHUB_TOKEN is kept only
-          # as a read/render fallback because many orgs disallow PR creation from it.
+          # Auth: METRICS_TOKEN (fine-grained PAT) e' opcional; sem ele cai no
+          # GITHUB_TOKEN, que renderiza e commita na branch.
           token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           committer_token: ${{ secrets.METRICS_TOKEN }}
-          output_action: pull-request
+          output_action: commit
+          output_branch: master
           output_condition: data-changed
 
           # Use the repository template (per-repo metrics, not user metrics).
