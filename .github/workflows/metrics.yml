@@ -1,7 +1,8 @@
 name: github-metrics
 
 on:
-  # Manual desde 2026-12-14: METRICS_TOKEN/PR creation indisponivel.
+  # Manual desde 2026-12-14: METRICS_TOKEN (terceiro) inexistente; o fluxo
+  # funciona mesmo sem ele, pois o committer_token cai no GITHUB_TOKEN.
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
           template: repository
           base: ''
           user: linnoff88-dev
-          repo: open-design
+          repo: arckhe-open-design
 
           # Plugins. Anything that requires a personal token will silently no-op
           # without METRICS_TOKEN — the rest still produce a useful SVG.
