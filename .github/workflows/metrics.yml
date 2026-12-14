@@ -1,15 +1,8 @@
 name: github-metrics
 
 on:
-  schedule:
-    # Runs daily at 00:15 UTC; output is committed to docs/assets/github-metrics.svg.
-    - cron: '15 0 * * *'
+  # Manual desde 2026-12-14: METRICS_TOKEN/PR creation indisponivel.
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/metrics.yml
 
 permissions:
   contents: write
@@ -40,7 +33,7 @@ jobs:
           # lowlighter/metrics infers the token owner and treats the target as an org.
           template: repository
           base: ''
-          user: nexu-io
+          user: linnoff88-dev
           repo: open-design
 
           # Plugins. Anything that requires a personal token will silently no-op
